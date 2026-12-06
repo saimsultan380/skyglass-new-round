@@ -1,0 +1,131 @@
+/* ==========================================================================
+   DESIGN TOKENS — Skyglass IPTV
+   Logo-Matched Palette, Soft Rounded Geometry, Light & Dark Themes
+   ========================================================================== */
+
+:root {
+  /* -------------------------------------------------------------------------
+     LOGO PALETTE (Sampled directly from logo-transparent.PNG)
+     ------------------------------------------------------------------------- */
+  --logo-amber: #FE9024;
+  --logo-coral: #FF5A49;
+  --logo-rose: #FD297B;
+  --logo-orchid: #BC34DB;
+  --logo-violet: #7844FA;
+  --logo-cobalt: #4B5BFF;
+  --logo-navy: #0A115E;
+
+  --sky-gradient: linear-gradient(
+    135deg,
+    #FE9024 0%,
+    #FF4B6E 28%,
+    #C837E2 64%,
+    #4B5BFF 100%
+  );
+
+  --sky-gradient-soft: linear-gradient(
+    135deg,
+    rgba(254, 144, 36, 0.12) 0%,
+    rgba(253, 41, 123, 0.10) 35%,
+    rgba(188, 52, 219, 0.10) 68%,
+    rgba(75, 91, 255, 0.13) 100%
+  );
+
+  /* -------------------------------------------------------------------------
+     LIGHT THEME (Default — Crisp Pearl & Deep Logo Navy)
+     ------------------------------------------------------------------------- */
+  --color-bg-base: #FFFFFF;
+  --color-bg-raised: #F6F7FC;
+  --color-bg-alternate: #EEF0FA;
+
+  --color-text-primary: #0A115E;
+  --color-text-secondary: #4D547A;
+
+  --color-border: #E2E6F4;
+
+  --color-accent: #4B5BFF;
+  --color-accent-hover: #3948E8;
+  --color-accent-text: #4350F2;
+  --color-accent-fg: #FFFFFF;
+  --color-accent-subtle: rgba(75, 91, 255, 0.09);
+
+  --color-rose: #E61E72;
+  --color-amber: #F58216;
+  --color-violet: #7844FA;
+
+  /* Soft ambient charm shadows (never harsh) */
+  --shadow-soft: 0 10px 30px -10px rgba(10, 17, 94, 0.07), 0 2px 8px -2px rgba(10, 17, 94, 0.04);
+  --shadow-glow: 0 14px 34px -8px rgba(188, 52, 219, 0.28), 0 6px 16px -4px rgba(75, 91, 255, 0.22);
+  --shadow-card-hover: 0 18px 40px -12px rgba(75, 91, 255, 0.14), 0 4px 12px -2px rgba(253, 41, 123, 0.08);
+
+  /* -------------------------------------------------------------------------
+     TYPOGRAPHY
+     ------------------------------------------------------------------------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --leading-display: 1.05;
+  --leading-heading: 1.14;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+
+  --tracking-display: -0.032em;
+  --tracking-heading: -0.022em;
+  --tracking-normal: -0.005em;
+  --tracking-mono: 0.07em;
+
+  /* -------------------------------------------------------------------------
+     SOFT ROUNDED GEOMETRY (Zero Sharp Edges)
+     ------------------------------------------------------------------------- */
+  --max-width: 1280px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* -------------------------------------------------------------------------
+     MOTION
+     ------------------------------------------------------------------------- */
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 450ms;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+/* ==========================================================================
+   DARK THEME — Velvety Midnight Glass Indigo (Never #000)
+   ========================================================================== */
+
+[data-theme='dark'] {
+  --color-bg-base: #101322;
+  --color-bg-raised: #171B30;
+  --color-bg-alternate: #1E233D;
+
+  --color-text-primary: #F4F6FD;
+  --color-text-secondary: #A5ADD0;
+
+  --color-border: #2A3154;
+
+  --color-accent: #5C6BFF;
+  --color-accent-hover: #7380FF;
+  --color-accent-text: #8896FF;
+  --color-accent-fg: #FFFFFF;
+  --color-accent-subtle: rgba(92, 107, 255, 0.15);
+
+  --color-rose: #FF4D94;
+  --color-amber: #FFA042;
+  --color-violet: #9D72FF;
+
+  --sky-gradient-soft: linear-gradient(
+    135deg,
+    rgba(254, 144, 36, 0.16) 0%,
+    rgba(253, 41, 123, 0.14) 35%,
+    rgba(188, 52, 219, 0.15) 68%,
+    rgba(92, 107, 255, 0.18) 100%
+  );
+
+  --shadow-soft: 0 12px 32px -10px rgba(0, 0, 0, 0.42), 0 2px 8px -2px rgba(0, 0, 0, 0.28);
+  --shadow-glow: 0 14px 36px -8px rgba(188, 52, 219, 0.38), 0 6px 18px -4px rgba(75, 91, 255, 0.32);
+  --shadow-card-hover: 0 20px 44px -12px rgba(92, 107, 255, 0.25), 0 4px 14px -2px rgba(253, 41, 123, 0.16);
+}

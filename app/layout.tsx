@@ -1,0 +1,103 @@
+import type { Metadata } from 'next';
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import { themeScript } from '@/lib/theme';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const isStaging =
+  process.env.VERCEL_ENV === 'preview' ||
+  process.env.NEXT_PUBLIC_IS_STAGING === 'true';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://skyglassiptv-app.com'),
+  applicationName: 'Sky Glass IPTV',
+  title: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+  description:
+    'Buy Sky Glass IPTV! Download IPTV Skyglass app, compare UK IPTV subscription plans, check compatible devices and get simple Sky glass setup guide. Contact Us!',
+  icons: {
+    icon: [
+      { url: '/icon', sizes: '96x96', type: 'image/png' },
+      { url: '/images/logo-mark.png', sizes: '377x377', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/icon'],
+  },
+  openGraph: {
+    siteName: 'Sky Glass IPTV',
+    type: 'website',
+    locale: 'en_GB',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/opengraph-image'],
+  },
+  robots: isStaging
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en-GB"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen bg-bg-base text-text-primary antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-accent focus:text-accent-fg focus:px-4 focus:py-2.5 focus:rounded-full"
+        >
+          Skip to main content
+        </a>
+        {children}
+        <FloatingWhatsApp />
+      </body>
+    </html>
+  );
+}
