@@ -141,17 +141,14 @@ export default function Navbar() {
           >
             <div className="mx-auto max-w-container rounded-3xl sky-frame-border bg-bg-base/95 backdrop-blur-xl p-6 shadow-glow flex flex-col justify-between min-h-[calc(100vh-104px)]">
               <nav aria-label="Mobile Navigation" className="space-y-1.5">
-                {navLinks.map((item, idx) => (
+                {navLinks.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-[50px] items-center justify-between rounded-2xl px-4 py-2.5 text-lg font-display font-medium text-text-primary hover:bg-bg-raised transition-colors"
+                    className="flex min-h-[50px] items-center rounded-2xl px-4 py-2.5 text-lg font-display font-medium text-text-primary hover:bg-bg-raised transition-colors"
                   >
                     <span>{item.label}</span>
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full sky-gradient-soft font-mono text-xs text-accent-text">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
                   </a>
                 ))}
               </nav>

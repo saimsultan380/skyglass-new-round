@@ -108,8 +108,11 @@ export default function Hero() {
               Viewers can use Skyglass IPTV on Smart TV, Firestick, Android, iOS, iPhone, Windows, MAG Box, Enigma2 &amp; many more. Get started with clear Sky Glass IPTV setup instructions, explore IPTV Skyglass available plans, and find the right guidance for your device.
             </p>
 
-            {/* Realistic Mini Platform Pills */}
-            <div data-hero-fade className="flex flex-wrap items-center gap-2.5 pt-1">
+            {/* Realistic Mini Platform Pills — single row on mobile */}
+            <div
+              data-hero-fade
+              className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 pt-1"
+            >
               {[
                 { icon: 'smart-tv' as const, tone: 'sky-spectrum' as const, name: 'Smart TV' },
                 { icon: 'firestick' as const, tone: 'amber-rose' as const, name: 'Firestick' },
@@ -119,26 +122,34 @@ export default function Hero() {
               ].map((d) => (
                 <span
                   key={d.name}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-raised px-3.5 py-1.5 text-xs font-medium text-text-primary shadow-soft"
+                  className="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 rounded-2xl sm:rounded-full border border-border bg-bg-raised px-1 py-2 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-text-primary shadow-soft text-center leading-tight"
                 >
                   <RealisticIcon name={d.icon} tone={d.tone} size="xs" />
-                  <span>{d.name}</span>
+                  <span className="truncate max-w-full">{d.name}</span>
                 </span>
               ))}
             </div>
 
-            {/* All 3 verbatim CTAs from content.md */}
-            <div
-              data-hero-fade
-              className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5"
-            >
-              <Button variant="primary" href="#pricing">
-                View IPTV Subscription Plans
-              </Button>
-              <Button variant="secondary" href={getWhatsAppUrl(WA_MESSAGES.trialHero)} external>
-                Get Sky Glass IPTV Free Trial
-              </Button>
-              <Button variant="text" href="#contact">
+            {/* All 3 verbatim CTAs — primary & secondary on same row on mobile with slightly smaller text */}
+            <div data-hero-fade className="pt-2 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+              <div className="grid grid-cols-2 gap-2 sm:contents">
+                <Button
+                  variant="primary"
+                  href="#pricing"
+                  className="min-h-[42px] sm:min-h-[48px] text-[10.5px] sm:text-sm px-2 sm:px-6 py-2.5 sm:py-3.5 text-center leading-tight sm:whitespace-nowrap"
+                >
+                  View IPTV Subscription Plans
+                </Button>
+                <Button
+                  variant="secondary"
+                  href={getWhatsAppUrl(WA_MESSAGES.trialHero)}
+                  external
+                  className="min-h-[42px] sm:min-h-[48px] text-[10.5px] sm:text-sm px-2 sm:px-6 py-2.5 sm:py-3.5 text-center leading-tight sm:whitespace-nowrap"
+                >
+                  Get Sky Glass IPTV Free Trial
+                </Button>
+              </div>
+              <Button variant="text" href="#contact" className="text-xs sm:text-sm">
                 Contact Us
               </Button>
             </div>
