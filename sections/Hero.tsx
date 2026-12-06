@@ -51,12 +51,12 @@ export default function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-24 overflow-hidden"
+      className="relative pt-20 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 overflow-hidden"
     >
       {/* Subtle ambient warm-to-cool top wash derived from logo palette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] opacity-60"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] opacity-60"
         style={{
           background:
             'radial-gradient(60% 55% at 20% 0%, rgba(254, 144, 36, 0.10) 0%, transparent 70%), radial-gradient(55% 55% at 80% 5%, rgba(75, 91, 255, 0.12) 0%, transparent 72%)',
@@ -65,7 +65,7 @@ export default function Hero() {
 
       <div className="site-container relative">
         {/* Reduced, well-proportioned Display Headline */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 lg:mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5 lg:mb-8">
           <div className="lg:col-span-10">
             <h1 className="font-display text-[1.55rem] sm:text-[1.95rem] md:text-[2.35rem] lg:text-[2.65rem] xl:text-[2.95rem] font-medium tracking-[-0.028em] leading-[1.12] text-text-primary">
               <span className="block overflow-hidden pb-1">
@@ -85,25 +85,25 @@ export default function Hero() {
         </div>
 
         {/* Asymmetric 12-column editorial body + Relevant Smart TV Photo with real Logo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+          <div className="lg:col-span-5 space-y-3 sm:space-y-4">
             <p
               data-hero-fade
-              className="text-base sm:text-[17px] text-text-primary leading-relaxed measure-copy"
+              className="text-sm sm:text-[15.5px] text-text-primary leading-relaxed measure-copy"
             >
               Discover Sky Glass IPTV and explore a convenient way to enjoy 4K IPTV UK streaming on compatible devices. Watch television, channels (BBC, Sky, ITV, and more), movies, all sports, news, web series, and more on Sky Glass IPTV.
             </p>
 
             <p
               data-hero-fade
-              className="text-[15px] sm:text-base text-text-secondary leading-relaxed measure-copy"
+              className="text-[13.5px] sm:text-[15px] text-text-secondary leading-relaxed measure-copy"
             >
               The Sky Glass app brings together an easy-to-navigate viewing experience, while Skyglass IPTV helps users explore available entertainment options, installation guidance, and subscription information.
             </p>
 
             <p
               data-hero-fade
-              className="text-[15px] sm:text-base text-text-secondary leading-relaxed measure-copy"
+              className="text-[13.5px] sm:text-[15px] text-text-secondary leading-relaxed measure-copy"
             >
               Viewers can use Skyglass IPTV on Smart TV, Firestick, Android, iOS, iPhone, Windows, MAG Box, Enigma2 &amp; many more. Get started with clear Sky Glass IPTV setup instructions, explore IPTV Skyglass available plans, and find the right guidance for your device.
             </p>
@@ -130,13 +130,13 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* All 3 verbatim CTAs — primary & secondary on same row on mobile with slightly smaller text */}
-            <div data-hero-fade className="pt-2 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
-              <div className="grid grid-cols-2 gap-2 sm:contents">
+            {/* All 3 verbatim CTAs — primary & secondary side-by-side on one crisp line */}
+            <div data-hero-fade className="pt-1 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+              <div className="grid grid-cols-2 gap-1.5 sm:contents">
                 <Button
                   variant="primary"
                   href="#pricing"
-                  className="min-h-[42px] sm:min-h-[48px] text-[10.5px] sm:text-sm px-2 sm:px-6 py-2.5 sm:py-3.5 text-center leading-tight sm:whitespace-nowrap"
+                  className="min-h-[40px] sm:min-h-[46px] text-[clamp(9px,2.45vw,11px)] sm:text-sm px-1.5 sm:px-5 py-2 sm:py-3 whitespace-nowrap"
                 >
                   View IPTV Subscription Plans
                 </Button>
@@ -144,7 +144,7 @@ export default function Hero() {
                   variant="secondary"
                   href={getWhatsAppUrl(WA_MESSAGES.trialHero)}
                   external
-                  className="min-h-[42px] sm:min-h-[48px] text-[10.5px] sm:text-sm px-2 sm:px-6 py-2.5 sm:py-3.5 text-center leading-tight sm:whitespace-nowrap"
+                  className="min-h-[40px] sm:min-h-[46px] text-[clamp(9px,2.45vw,11px)] sm:text-sm px-1.5 sm:px-5 py-2 sm:py-3 whitespace-nowrap"
                 >
                   Get Sky Glass IPTV Free Trial
                 </Button>
