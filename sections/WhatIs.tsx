@@ -156,7 +156,7 @@ export default function WhatIs() {
               <Button variant="primary" href="#pricing">
                 View Subscription Plans
               </Button>
-              <Button variant="secondary" href="#guide">
+              <Button variant="secondary" href="/installation-guide/">
                 Check Installation Guide
               </Button>
             </div>

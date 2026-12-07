@@ -42,8 +42,11 @@ export default function NotFound() {
           <Link href="/#devices" className="hover:text-accent-text transition-colors">
             Supported Devices
           </Link>
-          <Link href="/#guide" className="hover:text-accent-text transition-colors">
-            Setup Guide
+          <Link href="/installation-guide/" className="hover:text-accent-text transition-colors">
+            Installation Guide
+          </Link>
+          <Link href="/reseller/" className="hover:text-accent-text transition-colors">
+            Reseller Panel
           </Link>
           <Link href="/#contact" className="hover:text-accent-text transition-colors">
             Contact Us

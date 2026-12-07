@@ -147,7 +147,7 @@ export default function Features() {
             </div>
           </div>
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3.5">
-            <Button variant="primary" href="#guide">
+            <Button variant="primary" href="/installation-guide/">
               View Skyglass IPTV Installation Guide
             </Button>
             <Button variant="secondary" href="#pricing">

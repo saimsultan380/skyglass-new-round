@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import Link from 'next/link';
 
 interface ButtonProps {
   children: ReactNode;
@@ -32,8 +33,42 @@ export default function Button({
 
   const classes = `${baseClasses} ${variants[variant]} ${className}`.trim();
 
+  const inner = (
+    <>
+      <span>{children}</span>
+      {variant === 'text' && (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        >
+          <path
+            d="M4.5 11.5L11.5 4.5M11.5 4.5H5.8M11.5 4.5V10.2"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </>
+  );
+
   if (href) {
     const isExternal = external || href.startsWith('http');
+    const isInternalRoute = !isExternal && href.startsWith('/') && !href.startsWith('/#');
+
+    if (isInternalRoute) {
+      return (
+        <Link href={href} onClick={onClick} className={classes}>
+          {inner}
+        </Link>
+      );
+    }
+
     return (
       <a
         href={href}
@@ -41,25 +76,7 @@ export default function Button({
         className={classes}
         {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
-        <span>{children}</span>
-        {variant === 'text' && (
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          >
-            <path
-              d="M4.5 11.5L11.5 4.5M11.5 4.5H5.8M11.5 4.5V10.2"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
+        {inner}
       </a>
     );
   }

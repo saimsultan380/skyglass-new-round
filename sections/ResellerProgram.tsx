@@ -77,9 +77,12 @@ export default function ResellerProgram() {
               Grow your business with the Sky Glass IPTV reseller programme. Offer IPTV subscription plans to your customers, manage accounts through a dedicated reseller panel, and build your own customer base. Get the tools and guidance you need to manage your reseller activities without handling the technical infrastructure yourself.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
               <Button variant="primary" href={getWhatsAppUrl(WA_MESSAGES.reseller)} external>
                 Get Skyglass IPTV Reseller Panel
+              </Button>
+              <Button variant="secondary" href="/reseller/">
+                Explore Reseller Programme
               </Button>
             </div>
           </div>

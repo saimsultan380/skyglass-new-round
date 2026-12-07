@@ -11,8 +11,8 @@ const navLinks = [
   { label: 'Plans', href: '/#pricing' },
   { label: 'Features', href: '/#features' },
   { label: 'Devices', href: '/#devices' },
-  { label: 'Setup Guide', href: '/#guide' },
-  { label: 'Reseller', href: '/#reseller' },
+  { label: 'Installation Guide', href: '/installation-guide/' },
+  { label: 'Reseller', href: '/reseller/' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Contact', href: '/#contact' },
 ];
@@ -56,7 +56,7 @@ export default function Navbar() {
           >
             {/* Brand Logo */}
             <Link
-              href="/#top"
+              href="/"
               aria-label="Sky Glass IPTV Home"
               className="inline-flex min-h-[44px] items-center flex-shrink-0 pl-1"
             >
@@ -84,13 +84,13 @@ export default function Navbar() {
               className="hidden xl:flex items-center gap-0.5 rounded-full bg-bg-raised/85 p-1 border border-border"
             >
               {navLinks.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className="inline-flex min-h-[38px] items-center rounded-full px-3.5 text-[14px] font-medium text-text-secondary transition-all duration-150 hover:bg-bg-base hover:text-text-primary hover:shadow-sm"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -142,14 +142,14 @@ export default function Navbar() {
             <div className="mx-auto max-w-container rounded-3xl sky-frame-border bg-bg-base/95 backdrop-blur-xl p-6 shadow-glow flex flex-col justify-between min-h-[calc(100vh-104px)]">
               <nav aria-label="Mobile Navigation" className="space-y-1.5">
                 {navLinks.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     className="flex min-h-[50px] items-center rounded-2xl px-4 py-2.5 text-lg font-display font-medium text-text-primary hover:bg-bg-raised transition-colors"
                   >
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 ))}
               </nav>
 

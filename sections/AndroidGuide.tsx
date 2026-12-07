@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import SectionHeader from '@/components/SectionHeader';
 import DeviceFrame from '@/components/DeviceFrame';
 import RealisticIcon from '@/components/RealisticIcon';
@@ -86,12 +87,12 @@ export default function AndroidGuide() {
 
               <p className="text-[15px] sm:text-base text-text-secondary leading-relaxed measure-copy">
                 For detailed instructions, visit our{' '}
-                <a
-                  href="#guide"
+                <Link
+                  href="/installation-guide/"
                   className="inline-flex items-center rounded-full bg-accent-subtle px-3 py-0.5 text-accent-text font-medium hover:brightness-95 transition-all"
                 >
                   Installation Guide
-                </a>
+                </Link>
                 .
               </p>
             </div>

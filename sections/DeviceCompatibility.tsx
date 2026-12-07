@@ -100,7 +100,7 @@ export default function DeviceCompatibility() {
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
-              <Button variant="primary" href="#guide">
+              <Button variant="primary" href="/installation-guide/">
                 View Installation Guide
               </Button>
               <Button variant="secondary" href={getWhatsAppUrl(WA_MESSAGES.trialDevices)} external>

@@ -9,10 +9,11 @@ const planLinks = [
   { label: 'Compare Subscription Prices', href: '/#compare' },
   { label: 'Get a 24-hour Free Trial', href: '/#trial' },
   { label: 'How It Works (4 Steps)', href: '/#guide' },
-  { label: 'Reseller Panel Programme', href: '/#reseller' },
+  { label: 'Reseller Panel Programme', href: '/reseller/' },
 ];
 
 const deviceLinks = [
+  { label: 'Installation Guide', href: '/installation-guide/' },
   { label: 'Supported Devices', href: '/#devices' },
   { label: 'Best IPTV Players', href: '/#players' },
   { label: 'Sky Glass for Android', href: '/#android' },
@@ -38,7 +39,7 @@ export default function Footer() {
           {/* Top Brand & Feature Strip */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-9 mb-10 border-b border-border">
             <div className="space-y-3">
-              <Link href="/#top" className="inline-flex items-center">
+              <Link href="/" className="inline-flex items-center">
                 <Image
                   src="/images/logo-light.png"
                   alt="Sky Glass IPTV"
@@ -99,12 +100,12 @@ export default function Footer() {
               <ul className="space-y-2 text-sm text-text-secondary">
                 {planLinks.map((item) => (
                   <li key={item.label}>
-                    <a
+                    <Link
                       href={item.href}
                       className="inline-flex min-h-[36px] items-center hover:text-accent-text transition-colors"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -120,12 +121,12 @@ export default function Footer() {
               <ul className="space-y-2 text-sm text-text-secondary">
                 {deviceLinks.map((item) => (
                   <li key={item.label}>
-                    <a
+                    <Link
                       href={item.href}
                       className="inline-flex min-h-[36px] items-center hover:text-accent-text transition-colors"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
