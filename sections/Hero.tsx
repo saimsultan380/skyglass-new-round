@@ -51,7 +51,7 @@ export default function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative pt-28 pb-12 sm:pt-30 sm:pb-16 lg:pt-32 lg:pb-20 overflow-hidden"
+      className="relative pt-28 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 overflow-hidden"
     >
       {/* Subtle ambient warm-to-cool top wash derived from logo palette */}
       <div
