@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: ['/opengraph-image'],
   },
+  verification: {
+    google: 'BDJfWG831B-BxMN4GzGKOX7h9ndFLrPK1hel-o1wNpA',
+  },
   robots: isStaging
     ? { index: false, follow: false }
     : {
