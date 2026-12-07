@@ -38,11 +38,13 @@ export const metadata: Metadata = {
     'Buy Sky Glass IPTV! Download IPTV Skyglass app, compare UK IPTV subscription plans, check compatible devices and get simple Sky glass setup guide. Contact Us!',
   icons: {
     icon: [
-      { url: '/icon', sizes: '96x96', type: 'image/png' },
-      { url: '/images/logo-mark.png', sizes: '377x377', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-icon', sizes: '180x180', type: 'image/png' }],
-    shortcut: ['/icon'],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
   },
   openGraph: {
     siteName: 'Sky Glass IPTV',
@@ -86,6 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
+      data-theme="light"
       suppressHydrationWarning
       className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >

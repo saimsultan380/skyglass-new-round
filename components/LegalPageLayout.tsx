@@ -158,10 +158,10 @@ export default function LegalPageLayout({
                 If you need clarification regarding subscriptions, account credentials, supported devices, or privacy requests, contact our support desk directly.
               </p>
               <div className="space-y-3 pt-1">
-                <Button variant="primary" href="/#contact" className="w-full">
+                <Button variant="primary" href="/contact/" className="w-full">
                   Contact Customer Support
                 </Button>
-                <Button variant="secondary" href="/#pricing" className="w-full">
+                <Button variant="secondary" href="/sky-glass-iptv-subscription/" className="w-full">
                   View Subscription Plans
                 </Button>
               </div>

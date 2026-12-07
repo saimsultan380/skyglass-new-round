@@ -10,6 +10,7 @@ import { useSectionReveal } from '@/lib/motion';
 
 interface ComparisonRow {
   subscription: string;
+  originalPrice: string;
   price: string;
   monthly: string;
   suitable: string;
@@ -22,32 +23,36 @@ const comparisonByTier: Record<PlanTier, ComparisonRow[]> = {
   standard: [
     {
       subscription: '1 Month',
-      price: '£10',
-      monthly: '£10.00/month',
+      originalPrice: '£10',
+      price: '£8.50',
+      monthly: '£8.50/month',
       suitable: 'New users looking for a flexible starting option.',
       icon: 'play-live',
       tone: 'amber-rose',
     },
     {
       subscription: '3 Months',
-      price: '£20',
-      monthly: '£6.67/month',
+      originalPrice: '£20',
+      price: '£17',
+      monthly: '£5.67/month',
       suitable: 'Regular viewers looking for better monthly value.',
       icon: 'plans',
       tone: 'rose-orchid',
     },
     {
       subscription: '6 Months',
-      price: '£30',
-      monthly: '£5.00/month',
+      originalPrice: '£30',
+      price: '£25.50',
+      monthly: '£4.25/month',
       suitable: 'Users who prefer extended access.',
       icon: 'tv-4k',
       tone: 'orchid-cobalt',
     },
     {
       subscription: '12 Months',
-      price: '£50',
-      monthly: '£4.17/month',
+      originalPrice: '£50',
+      price: '£42.50',
+      monthly: '£3.54/month',
       suitable: 'Long-term users looking for the lowest monthly cost.',
       icon: 'crown',
       tone: 'sky-spectrum',
@@ -57,32 +62,36 @@ const comparisonByTier: Record<PlanTier, ComparisonRow[]> = {
   premium: [
     {
       subscription: '1 Month',
-      price: '£15',
-      monthly: '£15.00/month',
+      originalPrice: '£15',
+      price: '£12.75',
+      monthly: '£12.75/month',
       suitable: 'New users looking for a flexible starting option.',
       icon: 'play-live',
       tone: 'amber-rose',
     },
     {
       subscription: '3 Months',
-      price: '£30',
-      monthly: '£10.00/month',
+      originalPrice: '£30',
+      price: '£25.50',
+      monthly: '£8.50/month',
       suitable: 'Regular viewers looking for better monthly value.',
       icon: 'plans',
       tone: 'rose-orchid',
     },
     {
       subscription: '6 Months',
-      price: '£50',
-      monthly: '£8.33/month',
+      originalPrice: '£50',
+      price: '£42.50',
+      monthly: '£7.08/month',
       suitable: 'Users who prefer extended access.',
       icon: 'tv-4k',
       tone: 'orchid-cobalt',
     },
     {
       subscription: '12 Months',
-      price: '£80',
-      monthly: '£6.67/month',
+      originalPrice: '£80',
+      price: '£68',
+      monthly: '£5.67/month',
       suitable: 'Long-term users looking for the lowest monthly cost.',
       icon: 'crown',
       tone: 'sky-spectrum',
@@ -159,8 +168,15 @@ export default function PriceComparison() {
                       </span>
                     </div>
                   </td>
-                  <td className="py-4 px-6 font-display text-xl font-medium text-text-primary">
-                    {row.price}
+                  <td className="py-4 px-6">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-sm text-text-secondary line-through">
+                        {row.originalPrice}
+                      </span>
+                      <span className="font-display text-xl font-medium text-text-primary">
+                        {row.price}
+                      </span>
+                    </div>
                   </td>
                   <td className="py-4 px-6">
                     <span
@@ -200,9 +216,14 @@ export default function PriceComparison() {
                     {row.subscription}
                   </span>
                 </div>
-                <span className="font-display text-2xl font-medium text-text-primary">
-                  {row.price}
-                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-sm text-text-secondary line-through">
+                    {row.originalPrice}
+                  </span>
+                  <span className="font-display text-2xl font-medium text-text-primary">
+                    {row.price}
+                  </span>
+                </div>
               </div>
               <div className="flex items-center justify-between text-xs mb-3">
                 <span className="eyebrow-mono">Monthly Equivalent</span>

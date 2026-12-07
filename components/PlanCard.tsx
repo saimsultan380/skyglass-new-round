@@ -5,7 +5,9 @@ export interface PlanData {
   duration: string;
   periodLine: string;
   tier: string;
+  originalPrice?: string;
   price: string;
+  discountBadge?: string;
   badge?: string;
   icon: RealisticIconName;
   tone: IconTone;
@@ -36,32 +38,41 @@ export default function PlanCard({
       } ${className}`.trim()}
     >
       <div>
-        <div className="flex flex-wrap items-start justify-between gap-4 pb-5 mb-6 border-b border-border">
-          <div className="flex items-center gap-3.5">
+        <div
+          className={`flex items-start justify-between gap-2.5 pb-5 mb-6 border-b border-border ${
+            featured ? 'flex-wrap' : 'flex-nowrap'
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
             <RealisticIcon name={plan.icon} tone={plan.tone} size="md" />
-            <div>
-              <div className="font-mono text-xs uppercase tracking-[0.08em] text-text-primary font-medium">
+            <div className="min-w-0">
+              <div className="font-mono text-xs uppercase tracking-[0.07em] text-text-primary font-medium">
                 {plan.duration}
               </div>
-              <div className="text-sm text-text-secondary mt-0.5">
+              <div className="text-[13px] text-text-secondary mt-0.5 leading-snug">
                 {plan.periodLine}
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full border border-border bg-bg-raised px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.07em] text-text-secondary">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+            <span className="inline-flex items-center rounded-full border border-border bg-bg-raised px-2.5 sm:px-3 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-text-secondary whitespace-nowrap">
               {plan.tier}
             </span>
             {plan.badge && (
-              <span className="inline-flex items-center rounded-full sky-gradient-bg px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-white font-medium shadow-sm">
+              <span className="inline-flex items-center rounded-full sky-gradient-bg px-3 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-white font-medium shadow-sm whitespace-nowrap">
                 {plan.badge}
               </span>
             )}
           </div>
         </div>
 
-        <div className="mb-6 flex items-baseline gap-3">
+        <div className="mb-6 flex flex-wrap items-baseline gap-3">
+          {plan.originalPrice && (
+            <span className="font-display text-xl sm:text-2xl text-text-secondary line-through decoration-text-secondary/60">
+              {plan.originalPrice}
+            </span>
+          )}
           <span
             className={`font-display font-medium tracking-[-0.04em] leading-none ${
               featured
@@ -71,6 +82,11 @@ export default function PlanCard({
           >
             {plan.price}
           </span>
+          {plan.discountBadge && (
+            <span className="inline-flex items-center rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-300">
+              {plan.discountBadge}
+            </span>
+          )}
         </div>
 
         <div className="pt-5 border-t border-border">
@@ -102,7 +118,7 @@ export default function PlanCard({
           variant={featured ? 'primary' : 'secondary'}
           href={plan.whatsappUrl}
           external
-          className="w-full"
+          className="w-full px-4 text-[13px] sm:text-[13.5px] whitespace-nowrap"
         >
           <span className="inline-flex items-center gap-2">
             <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">

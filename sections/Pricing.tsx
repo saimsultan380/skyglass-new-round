@@ -3,124 +3,10 @@
 import { useRef } from 'react';
 import Button from '@/components/Button';
 import SectionHeader from '@/components/SectionHeader';
-import PlanCard, { type PlanData } from '@/components/PlanCard';
-import TierToggle, { usePricingTier, type PlanTier } from '@/components/TierToggle';
-import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
+import PlanCard from '@/components/PlanCard';
+import TierToggle, { usePricingTier } from '@/components/TierToggle';
+import { plansByTier } from '@/lib/pricingData';
 import { useSectionReveal } from '@/lib/motion';
-
-const catalogueItems = [
-  '22,000+ Live TV Channels',
-  '100,000+ Movies & TV Series',
-  'HD, Full HD & 4K Streaming',
-  'EPG & Catch-Up TV',
-  'Compatible with All Devices',
-  '24/7 Customer Support',
-];
-
-const plansByTier: Record<PlanTier, PlanData[]> = {
-  standard: [
-    {
-      duration: '1 MONTH',
-      periodLine: 'Duration: One month',
-      tier: 'STANDARD',
-      price: '£10',
-      icon: 'play-live',
-      tone: 'amber-rose',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['1m']),
-      ctaLabel: 'Order Standard 1 Month — £10',
-    },
-    {
-      duration: '3 MONTHS',
-      periodLine: 'Duration: Three months',
-      tier: 'STANDARD',
-      price: '£20',
-      icon: 'plans',
-      tone: 'rose-orchid',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['3m']),
-      ctaLabel: 'Order Standard 3 Months — £20',
-    },
-    {
-      duration: '6 MONTHS',
-      periodLine: 'Duration: Six months',
-      tier: 'STANDARD',
-      price: '£30',
-      icon: 'tv-4k',
-      tone: 'orchid-cobalt',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['6m']),
-      ctaLabel: 'Order Standard 6 Months — £30',
-    },
-    {
-      duration: '12 MONTHS',
-      periodLine: 'Duration: Twelve months',
-      tier: 'STANDARD',
-      price: '£50',
-      badge: 'BEST VALUE',
-      icon: 'crown',
-      tone: 'sky-spectrum',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['12m']),
-      ctaLabel: 'Order Standard 12 Months — £50',
-    },
-  ],
-  premium: [
-    {
-      duration: '1 MONTH',
-      periodLine: 'Duration: One month',
-      tier: 'PREMIUM',
-      price: '£15',
-      icon: 'play-live',
-      tone: 'amber-rose',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['1m']),
-      ctaLabel: 'Order Premium 1 Month — £15',
-    },
-    {
-      duration: '3 MONTHS',
-      periodLine: 'Duration: Three months',
-      tier: 'PREMIUM',
-      price: '£30',
-      icon: 'plans',
-      tone: 'rose-orchid',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['3m']),
-      ctaLabel: 'Order Premium 3 Months — £30',
-    },
-    {
-      duration: '6 MONTHS',
-      periodLine: 'Duration: Six months',
-      tier: 'PREMIUM',
-      price: '£50',
-      icon: 'tv-4k',
-      tone: 'orchid-cobalt',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['6m']),
-      ctaLabel: 'Order Premium 6 Months — £50',
-    },
-    {
-      duration: '12 MONTHS',
-      periodLine: 'Duration: Twelve months',
-      tier: 'PREMIUM',
-      price: '£80',
-      badge: 'BEST VALUE',
-      icon: 'crown',
-      tone: 'sky-spectrum',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['12m']),
-      ctaLabel: 'Order Premium 12 Months — £80',
-    },
-  ],
-};
 
 export default function Pricing() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -145,7 +31,7 @@ export default function Pricing() {
               Find the best deals on IPTV Sky Glass - #1 HD Premium IPTV UK Streaming Services at the best discounted rates.
             </p>
             <p className="text-sm sm:text-[15px] text-text-secondary leading-relaxed">
-              Starting from £10 per month &amp; You will get the best value at £4.15 if you choose a yearly or 12-month IPTV plan.
+              Starting from £8.50 per month (15% off) &amp; get the best value at £3.54/month when you choose a yearly 12-month IPTV plan.
             </p>
           </div>
         </div>
@@ -159,7 +45,7 @@ export default function Pricing() {
           <span className="inline-flex items-center gap-2 rounded-full bg-bg-raised border border-border px-4 py-2 text-xs text-text-secondary">
             <span className="h-2 w-2 rounded-full sky-gradient-bg" aria-hidden="true" />
             <span>
-              Showing <strong className="font-medium text-text-primary capitalize">{tier}</strong>{' '}
+              15% Off Applied • Showing <strong className="font-medium text-text-primary capitalize">{tier}</strong>{' '}
               packages — tap any plan to order on WhatsApp
             </span>
           </span>

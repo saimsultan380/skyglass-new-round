@@ -5,7 +5,7 @@ import RealisticIcon from './RealisticIcon';
 import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
 
 const planLinks = [
-  { label: 'View IPTV Subscription Plans', href: '/#pricing' },
+  { label: 'View IPTV Subscription Plans', href: '/sky-glass-iptv-subscription/' },
   { label: 'Compare Subscription Prices', href: '/#compare' },
   { label: 'Get a 24-hour Free Trial', href: '/#trial' },
   { label: 'How It Works (4 Steps)', href: '/#guide' },
@@ -19,6 +19,7 @@ const deviceLinks = [
   { label: 'Sky Glass for Android', href: '/#android' },
   { label: 'Troubleshooting Guide', href: '/#troubleshooting' },
   { label: 'Frequently Asked Questions', href: '/#faq' },
+  { label: 'Contact Support', href: '/contact/' },
 ];
 
 const legalLinks = [
@@ -163,12 +164,12 @@ export default function Footer() {
                       Ready to Get Started?
                     </div>
                     <div className="text-xs text-text-secondary">
-                      Plans starting from £10/month • £50/year
+                      Plans from £8.50/month • £42.50/year (15% off)
                     </div>
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-2.5">
-                  <Button variant="primary" href="/#pricing" className="min-h-[42px] text-xs px-4 py-2.5 flex-1 whitespace-nowrap">
+                  <Button variant="primary" href="/sky-glass-iptv-subscription/" className="min-h-[42px] text-xs px-4 py-2.5 flex-1 whitespace-nowrap">
                     Choose a Plan
                   </Button>
                   <Button variant="secondary" href={getWhatsAppUrl(WA_MESSAGES.generalFooter)} external className="min-h-[42px] text-xs px-4 py-2.5 flex-1 whitespace-nowrap">

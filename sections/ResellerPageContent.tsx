@@ -160,22 +160,22 @@ export default function ResellerPageContent() {
 
               <div
                 data-reseller-hero-fade
-                className="pt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
+                className="pt-2 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
               >
                 <Button
                   variant="primary"
                   href={getWhatsAppUrl(WA_MESSAGES.resellerApplyHero)}
                   external
-                  className="min-h-[42px] sm:min-h-[48px] text-[11px] sm:text-sm px-2.5 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-[48px] text-[11px] sm:text-sm px-2.5 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
                 >
-                  Apply for a Reseller Panel
+                  Apply for Reseller
                 </Button>
                 <Button
                   variant="secondary"
                   href="#credit-system"
-                  className="min-h-[42px] sm:min-h-[48px] text-[11px] sm:text-sm px-2.5 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-[48px] text-[11px] sm:text-sm px-2.5 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
                 >
-                  Explore the Credit System
+                  Credit System
                 </Button>
               </div>
             </div>
@@ -749,7 +749,7 @@ export default function ResellerPageContent() {
           </div>
 
           <div data-reveal className="mb-16 sm:mb-20">
-            <Button variant="primary" href="/#contact">
+            <Button variant="primary" href="/contact/">
               Contact Us
             </Button>
           </div>

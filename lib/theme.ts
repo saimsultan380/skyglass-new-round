@@ -10,24 +10,16 @@ const STORAGE_KEY = 'skyglass-theme';
 const ATTRIBUTE = 'data-theme';
 
 /**
- * Get the system color scheme preference
- */
-function getSystemTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-/**
- * Get the saved theme from localStorage, or fall back to system preference
+ * Get the saved theme from localStorage, defaulting to white ('light') theme.
  */
 export function getSavedTheme(): Theme {
   if (typeof window === 'undefined') return 'light';
-  
+
   try {
-    const saved = localStorage.getItem(STORAGE_KEY) as Theme | null;
-    return saved || getSystemTheme();
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === 'dark' || saved === 'light' ? saved : 'light';
   } catch {
-    return getSystemTheme();
+    return 'light';
   }
 }
 
@@ -100,8 +92,10 @@ export const themeScript = `
 (function() {
   try {
     var saved = localStorage.getItem('${STORAGE_KEY}');
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
     document.documentElement.setAttribute('${ATTRIBUTE}', theme);
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.setAttribute('${ATTRIBUTE}', 'light');
+  }
 })();
 `;

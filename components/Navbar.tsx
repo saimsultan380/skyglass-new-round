@@ -8,13 +8,11 @@ import ThemeToggle from './ThemeToggle';
 import Button from './Button';
 
 const navLinks = [
-  { label: 'Plans', href: '/#pricing' },
-  { label: 'Features', href: '/#features' },
-  { label: 'Devices', href: '/#devices' },
+  { label: 'Home', href: '/' },
+  { label: 'Subscription Plan', href: '/sky-glass-iptv-subscription/' },
   { label: 'Installation Guide', href: '/installation-guide/' },
   { label: 'Reseller', href: '/reseller/' },
-  { label: 'FAQ', href: '/#faq' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export default function Navbar() {
@@ -97,7 +95,7 @@ export default function Navbar() {
             {/* Actions */}
             <div className="flex items-center gap-2 sm:gap-2.5">
               <div className="hidden sm:block">
-                <Button variant="primary" href="/#pricing" className="min-h-[42px] text-sm px-5 py-2.5">
+                <Button variant="primary" href="/sky-glass-iptv-subscription/" className="min-h-[42px] text-sm px-5 py-2.5">
                   View Plans
                 </Button>
               </div>
@@ -156,7 +154,7 @@ export default function Navbar() {
               <div className="pt-6 space-y-3">
                 <Button
                   variant="primary"
-                  href="/#pricing"
+                  href="/sky-glass-iptv-subscription/"
                   onClick={() => setMenuOpen(false)}
                   className="w-full"
                 >
@@ -164,7 +162,7 @@ export default function Navbar() {
                 </Button>
                 <Button
                   variant="secondary"
-                  href="/#contact"
+                  href="/contact/"
                   onClick={() => setMenuOpen(false)}
                   className="w-full"
                 >

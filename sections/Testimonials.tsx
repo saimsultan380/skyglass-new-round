@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from '@/components/SectionHeader';
@@ -11,8 +11,6 @@ import { useSectionReveal } from '@/lib/motion';
 interface TestimonialShot {
   id: string;
   src: string;
-  tag: string;
-  summary: string;
   alt: string;
 }
 
@@ -20,46 +18,38 @@ const testimonials: TestimonialShot[] = [
   {
     id: 'chat-1',
     src: '/images/testimonials/client-chat-1.jpeg',
-    tag: '1-Year Renewal',
-    summary: '"All working, can you update my subscription — 1 year"',
     alt: 'WhatsApp chat screenshot of a client confirming login works and renewing for 1 year',
   },
   {
     id: 'chat-2',
     src: '/images/testimonials/client-chat-2.jpeg',
-    tag: 'UK Football & 1-Year Plan',
-    summary: '"Great service, Newcastle won the football — Great investment"',
     alt: 'WhatsApp chat screenshot of a UK customer praising the 1-year subscription during live football',
   },
   {
     id: 'chat-3',
     src: '/images/testimonials/client-chat-3.jpeg',
-    tag: 'Smart TV Trial to Paid',
-    summary: '"Fast 8K worked — Cool send me your details"',
     alt: 'WhatsApp chat screenshot showing a client TV photo and requesting payment details after testing',
   },
   {
     id: 'chat-4',
     src: '/images/testimonials/client-chat-4.jpeg',
-    tag: 'Live UK Sports Setup',
-    summary: '"It works now — Awesome, cheers mate" (£60 Yearly)',
     alt: 'WhatsApp chat screenshot of a client confirming live UK sports channels working on their Smart TV',
   },
   {
     id: 'chat-5',
     src: '/images/testimonials/client-chat-5.jpeg',
-    tag: 'Hot Player Setup Help',
-    summary: '"Playlist uploaded — Looks good yes"',
     alt: 'WhatsApp chat screenshot of support guiding a customer through Hot Player MAC playlist setup',
   },
   {
     id: 'chat-6',
     src: '/images/testimonials/client-chat-6.jpeg',
-    tag: 'Repeat Monthly Renewal',
-    summary: '"It’s loaded — Another month here please"',
     alt: 'WhatsApp chat screenshot showing TV playlist loaded and a returning client renewing for another month',
   },
 ];
+
+const TOTAL = testimonials.length;
+// 3x cloned track enables seamless infinite looping in both directions
+const loopedSlides = [...testimonials, ...testimonials, ...testimonials];
 
 interface TestimonialsProps {
   index?: string;
@@ -73,10 +63,105 @@ export default function Testimonials({
   id = 'testimonials',
 }: TestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const firstSlideRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const [slideIndex, setSlideIndex] = useState(TOTAL);
+  const [isAnimating, setIsAnimating] = useState(true);
+  const [stepPx, setStepPx] = useState(320);
+  const [isPaused, setIsPaused] = useState(false);
   const [activeShotIndex, setActiveShotIndex] = useState<number | null>(null);
 
   useSectionReveal(sectionRef);
 
+  // Measure exact slide width + gap dynamically across all breakpoints
+  const measureStep = useCallback(() => {
+    const track = trackRef.current;
+    const slide = firstSlideRef.current;
+    if (!track || !slide) return;
+
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || '16') || 16;
+    setStepPx(slide.offsetWidth + gap);
+  }, []);
+
+  useEffect(() => {
+    measureStep();
+    const observer = new ResizeObserver(measureStep);
+    if (trackRef.current) observer.observe(trackRef.current);
+    window.addEventListener('resize', measureStep);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measureStep);
+    };
+  }, [measureStep]);
+
+  const goNext = useCallback(() => {
+    setIsAnimating(true);
+    setSlideIndex((prev) => (prev >= TOTAL * 2 + 2 ? TOTAL : prev + 1));
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setIsAnimating(true);
+    setSlideIndex((prev) => (prev <= 1 ? TOTAL : prev - 1));
+  }, []);
+
+  // Silently snap back into the middle set after transition finishes
+  const handleTransitionEnd = () => {
+    if (slideIndex >= TOTAL * 2) {
+      setIsAnimating(false);
+      setSlideIndex((prev) => prev - TOTAL);
+    } else if (slideIndex < TOTAL) {
+      setIsAnimating(false);
+      setSlideIndex((prev) => prev + TOTAL);
+    }
+  };
+
+  // Re-enable smooth transition on the next frame after an instant reset
+  useEffect(() => {
+    if (isAnimating) return;
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setIsAnimating(true));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isAnimating]);
+
+  // Auto-slide on mobile viewports (< 768px)
+  useEffect(() => {
+    if (isPaused || activeShotIndex !== null) return;
+
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced) return;
+
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    let timer: number | null = null;
+
+    const startIfMobile = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+      if (mobileQuery.matches) {
+        timer = window.setInterval(() => {
+          goNext();
+        }, 3200);
+      }
+    };
+
+    startIfMobile();
+    mobileQuery.addEventListener('change', startIfMobile);
+
+    return () => {
+      if (timer !== null) window.clearInterval(timer);
+      mobileQuery.removeEventListener('change', startIfMobile);
+    };
+  }, [goNext, isPaused, activeShotIndex]);
+
+  // Lightbox keyboard handling
   useEffect(() => {
     if (activeShotIndex === null) return;
 
@@ -85,13 +170,11 @@ export default function Testimonials({
         setActiveShotIndex(null);
       } else if (e.key === 'ArrowRight') {
         setActiveShotIndex((prev) =>
-          prev === null ? null : (prev + 1) % testimonials.length
+          prev === null ? null : (prev + 1) % TOTAL
         );
       } else if (e.key === 'ArrowLeft') {
         setActiveShotIndex((prev) =>
-          prev === null
-            ? null
-            : (prev - 1 + testimonials.length) % testimonials.length
+          prev === null ? null : (prev - 1 + TOTAL) % TOTAL
         );
       }
     };
@@ -105,6 +188,23 @@ export default function Testimonials({
     };
   }, [activeShotIndex]);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current !== null) {
+      const diff = touchStartX.current - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 36) {
+        if (diff > 0) goNext();
+        else goPrev();
+      }
+    }
+    touchStartX.current = null;
+    window.setTimeout(() => setIsPaused(false), 2500);
+  };
+
   const activeShot =
     activeShotIndex !== null ? testimonials[activeShotIndex] : null;
 
@@ -113,91 +213,110 @@ export default function Testimonials({
       ref={sectionRef}
       id={id}
       data-ga-section="testimonials"
-      className={`py-16 sm:py-24 lg:py-28 ${
+      className={`py-16 sm:py-24 lg:py-28 overflow-hidden ${
         surface === 'raised' ? 'bg-bg-raised' : 'bg-bg-base'
       }`}
     >
       <div className="site-container">
-        {/* Asymmetric Header Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-10 lg:mb-14 items-end">
-          <div data-reveal className="lg:col-span-7">
+        {/* Header with Top-Right Slider Navigation Buttons */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 lg:mb-12">
+          <div data-reveal className="max-w-2xl">
             <SectionHeader
               index={index}
               eyebrow="VERIFIED WHATSAPP FEEDBACK"
               title="Real Customer Setups & Renewals on WhatsApp"
             />
           </div>
-          <div data-reveal className="lg:col-span-5 space-y-2">
-            <p className="text-[15px] sm:text-base text-text-secondary leading-relaxed">
-              Unedited WhatsApp conversations showing real device activations, live UK sports setups, and returning customer renewals. Tap any screenshot to view the full chat.
-            </p>
+
+          {/* Top-Right Navigation Controls */}
+          <div data-reveal className="flex items-center justify-end gap-2.5 flex-shrink-0">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous WhatsApp testimonial"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg-raised text-text-primary shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent-text"
+            >
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M10.5 3.5L6 8L10.5 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next WhatsApp testimonial"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full sky-gradient-bg text-white shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+            >
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M5.5 3.5L10 8L5.5 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
           </div>
         </div>
 
-        {/* Mobile Horizontal Snap Carousel + Desktop 3-Column Grid */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-4 md:pb-0 mb-10">
-          {testimonials.map((item, idx) => (
-            <article
-              key={item.id}
-              data-reveal
-              className="w-[78vw] max-w-[310px] md:w-auto md:max-w-none flex-shrink-0 snap-center group rounded-3xl border border-border bg-bg-raised p-4 sm:p-5 shadow-soft transition-all duration-300 ease-editorial hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-card-hover flex flex-col justify-between gap-4"
-            >
-              {/* Card Top Meta Row */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/12 border border-[#25D366]/30 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#15803D] dark:text-[#4ADE80]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" aria-hidden="true" />
-                  Verified Chat
-                </span>
-                <span className="inline-flex rounded-full bg-bg-base border border-border px-3 py-1 font-mono text-[10px] text-text-secondary truncate">
-                  {item.tag}
-                </span>
-              </div>
-
-              {/* Portrait WhatsApp Screenshot Viewport */}
-              <button
-                type="button"
-                onClick={() => setActiveShotIndex(idx)}
-                aria-label={`Open full WhatsApp chat screenshot: ${item.tag}`}
-                className="relative aspect-[9/14] w-full overflow-hidden rounded-2xl border border-border bg-[#0B141A] text-left focus-visible:outline-offset-2"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={722}
-                  height={1600}
-                  sizes="(max-width: 768px) 78vw, (max-width: 1024px) 46vw, 30vw"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-editorial group-hover:scale-[1.025]"
-                />
-
-                {/* Subtle bottom scrim & expand pill */}
+        {/* Infinite Look Simple-Image Slider Viewport */}
+        <div
+          data-reveal
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative overflow-hidden mb-10"
+        >
+          <div
+            ref={trackRef}
+            onTransitionEnd={handleTransitionEnd}
+            className="flex gap-4 sm:gap-5 will-change-transform"
+            style={{
+              transform: `translate3d(-${slideIndex * stepPx}px, 0, 0)`,
+              transition: isAnimating
+                ? 'transform 520ms cubic-bezier(0.215, 0.61, 0.355, 1)'
+                : 'none',
+            }}
+          >
+            {loopedSlides.map((item, idx) => {
+              const realIdx = idx % TOTAL;
+              return (
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent flex items-end justify-end p-3"
+                  key={`${item.id}-${idx}`}
+                  ref={idx === 0 ? firstSlideRef : undefined}
+                  className="w-[74%] sm:w-[46%] lg:w-[31.2%] xl:w-[23.6%] flex-shrink-0"
                 >
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#0A115E] shadow-sm">
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9 7M2.5 13.5L7 9"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                  <button
+                    type="button"
+                    onClick={() => setActiveShotIndex(realIdx)}
+                    aria-label={item.alt}
+                    className="group block w-full overflow-hidden rounded-3xl border border-border bg-[#0B141A] shadow-soft transition-all duration-300 ease-editorial hover:-translate-y-1 hover:border-accent/60 hover:shadow-card-hover focus-visible:outline-offset-2"
+                  >
+                    <div className="relative aspect-[9/16] w-full overflow-hidden">
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        width={722}
+                        height={1600}
+                        sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, (max-width: 1280px) 31vw, 24vw"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
                       />
-                    </svg>
-                    <span>View full chat</span>
-                  </span>
+                    </div>
+                  </button>
                 </div>
-              </button>
-
-              {/* Quote Summary Line */}
-              <p className="text-xs sm:text-sm text-text-primary font-medium leading-snug px-1">
-                {item.summary}
-              </p>
-            </article>
-          ))}
+              );
+            })}
+          </div>
         </div>
 
-        {/* Bottom Trust Callout Strip */}
+        {/* Bottom Trial CTA Strip */}
         <div
           data-reveal
           className="rounded-3xl sky-frame-border bg-bg-raised px-6 py-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -227,7 +346,7 @@ export default function Testimonials({
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`WhatsApp testimonial: ${activeShot.tag}`}
+            aria-label="WhatsApp client screenshot"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -243,20 +362,15 @@ export default function Testimonials({
               onClick={(e) => e.stopPropagation()}
               className="relative flex flex-col items-center max-w-md w-full max-h-[92vh]"
             >
-              {/* Top Controls */}
               <div className="w-full flex items-center justify-between gap-3 mb-3 text-white">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-medium backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#25D366]" />
-                  <span>{activeShot.tag}</span>
-                  <span className="text-white/70 font-mono">
-                    {activeShotIndex + 1}/{testimonials.length}
-                  </span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-mono backdrop-blur-md">
+                  {activeShotIndex + 1} / {TOTAL}
                 </span>
 
                 <button
                   type="button"
                   onClick={() => setActiveShotIndex(null)}
-                  aria-label="Close full chat preview"
+                  aria-label="Close screenshot preview"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -265,7 +379,6 @@ export default function Testimonials({
                 </button>
               </div>
 
-              {/* Full Uncropped Screenshot */}
               <div className="relative w-full overflow-hidden rounded-3xl border border-white/20 bg-[#0B141A] shadow-2xl">
                 <Image
                   src={activeShot.src}
@@ -277,15 +390,11 @@ export default function Testimonials({
                 />
               </div>
 
-              {/* Prev / Next Controls */}
               <div className="mt-4 flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveShotIndex(
-                      (activeShotIndex - 1 + testimonials.length) %
-                        testimonials.length
-                    )
+                    setActiveShotIndex((activeShotIndex - 1 + TOTAL) % TOTAL)
                   }
                   aria-label="Previous WhatsApp screenshot"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-5 py-2 text-xs font-medium text-white hover:bg-white/25 transition-colors"
@@ -295,9 +404,7 @@ export default function Testimonials({
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveShotIndex(
-                      (activeShotIndex + 1) % testimonials.length
-                    )
+                    setActiveShotIndex((activeShotIndex + 1) % TOTAL)
                   }
                   aria-label="Next WhatsApp screenshot"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-5 py-2 text-xs font-medium text-white hover:bg-white/25 transition-colors"

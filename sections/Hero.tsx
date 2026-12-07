@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import gsap from 'gsap';
 import Button from '@/components/Button';
+import HeroArtwork from '@/components/HeroArtwork';
 import RealisticIcon from '@/components/RealisticIcon';
 import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
 
@@ -155,42 +155,15 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Real Smart TV Living Room Photo with Crisp Sky Glass IPTV Logo on Screen */}
+          {/* Floating 3D Sky Glass IPTV Glass UI Showcase */}
           <div data-hero-fade className="lg:col-span-7">
-            <figure className="relative overflow-hidden rounded-[32px] sky-frame-border-raised shadow-glow">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src="/images/hero-tv-showcase.jpg"
-                  alt="Sky Glass IPTV 4K Smart TV streaming setup in a modern living room"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover object-center"
-                />
-
-                {/* Perspective-matched Sky Glass IPTV Logo displayed cleanly on the TV screen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-[29.5%] top-[21%] w-[31.5%] h-[34%] flex flex-col items-center justify-center gap-2 sm:gap-3"
-                  style={{
-                    transform: 'perspective(650px) rotateY(-18deg) rotateX(1.5deg) skewY(1.2deg)',
-                  }}
-                >
-                  <Image
-                    src="/images/logo-dark.png"
-                    alt=""
-                    width={320}
-                    height={90}
-                    priority
-                    className="w-[82%] h-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]"
-                  />
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.08em] text-white/90 backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
-                    4K UK STREAMING
-                  </span>
-                </div>
-              </div>
-            </figure>
+            <HeroArtwork
+              src="/images/skyglass-floating-glass-panel-transparent.webp"
+              alt="Sky Glass IPTV 4K streaming interface with live TV channels, EPG schedule and VOD categories"
+              width={1440}
+              height={1080}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+            />
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ const isStaging =
   process.env.NEXT_PUBLIC_IS_STAGING === 'true';
 
 const nextConfig = {
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   reactStrictMode: true,
   trailingSlash: true,
   images: {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { AnimatePresence, motion } from 'framer-motion';
 import Button from '@/components/Button';
+import HeroArtwork from '@/components/HeroArtwork';
 import SectionHeader from '@/components/SectionHeader';
 import RealisticIcon from '@/components/RealisticIcon';
 import DeviceRow from '@/components/DeviceRow';
@@ -187,9 +188,9 @@ export default function InstallationGuideContent() {
         />
 
         <div className="site-container relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left 7 Columns: Verbatim Hero Copy */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left 6 Columns: Verbatim Hero Copy */}
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div data-guide-hero-fade className="eyebrow-pill w-fit">
                 <span className="h-2 w-2 rounded-full sky-gradient-bg" />
                 <span>STEP-BY-STEP DEVICE SETUP</span>
@@ -238,84 +239,82 @@ export default function InstallationGuideContent() {
 
               <div
                 data-guide-hero-fade
-                className="pt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
+                className="pt-2 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
               >
                 <Button
                   variant="primary"
                   href={getWhatsAppUrl(WA_MESSAGES.installSupportHero)}
                   external
-                  className="min-h-[42px] sm:min-h-[48px] text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-[48px] text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
                 >
                   Contact Support
                 </Button>
                 <Button
                   variant="secondary"
-                  href="/#pricing"
-                  className="min-h-[42px] sm:min-h-[48px] text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
+                  href="/sky-glass-iptv-subscription/"
+                  className="min-h-[44px] sm:min-h-[48px] text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3.5 whitespace-nowrap"
                 >
-                  View IPTV Subscription Plans
+                  View IPTV Plans
                 </Button>
               </div>
             </div>
 
-            {/* Right 5 Columns: Downloader Code Spotlight + Need Help Card */}
-            <div data-guide-hero-fade className="lg:col-span-5 space-y-5">
-              <div className="rounded-[32px] sky-frame-border-raised bg-bg-raised p-6 sm:p-8 shadow-glow space-y-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <RealisticIcon name="firestick" tone="amber-rose" size="md" />
-                    <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text font-medium">
-                        FIRESTICK &amp; FIRE TV ROUTE
-                      </div>
-                      <div className="font-display text-lg font-medium text-text-primary">
-                        Quick Downloader Code
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* Right 6 Columns: Floating 3D Liquid Glass Setup Graphic */}
+            <div data-guide-hero-fade className="lg:col-span-6">
+              <HeroArtwork
+                src="/images/skyglass-installation-guide-hero.webp"
+                alt="Sky Glass IPTV app interface with 22,000+ live channels, HD/FHD/4K streaming, VOD movies, sports, series and EPG guide"
+                width={1440}
+                height={960}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+          </div>
 
-                <DownloaderCodeBadge code="9557305" />
+          {/* Slim Quick Setup Strip: Downloader Code, Device Jumps & Support Callout */}
+          <div
+            data-guide-hero-fade
+            className="mt-10 rounded-[28px] sky-frame-border bg-bg-raised p-5 sm:p-6 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center"
+          >
+            <div className="lg:col-span-4">
+              <DownloaderCodeBadge code="9557305" />
+            </div>
 
-                {/* Quick Jump Device Chips */}
-                <div>
-                  <div className="eyebrow-mono text-[11px] mb-2.5">
-                    JUMP TO DEVICE GUIDE
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      { id: 'firestick', label: 'Firestick' },
-                      { id: 'samsung-smart-tv', label: 'Samsung TV' },
-                      { id: 'lg-smart-tv', label: 'LG TV' },
-                      { id: 'android-tv', label: 'Android TV' },
-                      { id: 'iphone-ipad', label: 'iPhone & iPad' },
-                      { id: 'windows-pc', label: 'Windows PC' },
-                      { id: 'mag-box', label: 'MAG Box' },
-                    ].map((chip) => (
-                      <button
-                        key={chip.id}
-                        type="button"
-                        onClick={() => handleJumpToDevice(chip.id)}
-                        className="inline-flex items-center rounded-full border border-border bg-bg-base px-3 py-1.5 text-xs font-medium text-text-primary shadow-soft transition-all hover:-translate-y-0.5 hover:border-accent"
-                      >
-                        {chip.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="lg:col-span-4">
+              <div className="eyebrow-mono text-[11px] mb-2">
+                JUMP TO DEVICE GUIDE
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { id: 'firestick', label: 'Firestick' },
+                  { id: 'samsung-smart-tv', label: 'Samsung TV' },
+                  { id: 'lg-smart-tv', label: 'LG TV' },
+                  { id: 'android-tv', label: 'Android TV' },
+                  { id: 'iphone-ipad', label: 'iPhone & iPad' },
+                  { id: 'windows-pc', label: 'Windows PC' },
+                  { id: 'mag-box', label: 'MAG Box' },
+                ].map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => handleJumpToDevice(chip.id)}
+                    className="inline-flex items-center rounded-full border border-border bg-bg-base px-3 py-1 text-xs font-medium text-text-primary shadow-soft transition-all hover:-translate-y-0.5 hover:border-accent"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-                {/* Verbatim "Need help with installation?" box */}
-                <div className="rounded-2xl border border-border bg-bg-base p-4 sm:p-5 flex items-start gap-3.5">
-                  <RealisticIcon name="support" tone="rose-orchid" size="sm" />
-                  <div className="space-y-1">
-                    <div className="font-display text-base font-medium text-text-primary">
-                      Need help with installation?
-                    </div>
-                    <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                      Contact the Sky Glass IPTV support team and provide your device model and the name of your IPTV player.
-                    </p>
-                  </div>
+            <div className="lg:col-span-4 rounded-2xl border border-border bg-bg-base p-4 flex items-start gap-3">
+              <RealisticIcon name="support" tone="rose-orchid" size="sm" />
+              <div className="space-y-0.5">
+                <div className="font-display text-sm sm:text-base font-medium text-text-primary">
+                  Need help with installation?
                 </div>
+                <p className="text-xs text-text-secondary leading-relaxed">
+                  Contact the Sky Glass IPTV support team and provide your device model and the name of your IPTV player.
+                </p>
               </div>
             </div>
           </div>
@@ -844,7 +843,7 @@ export default function InstallationGuideContent() {
                 >
                   Contact Our Support Team
                 </Button>
-                <Button variant="text" href="/#contact" className="w-full">
+                <Button variant="text" href="/contact/" className="w-full">
                   Contact Us
                 </Button>
               </div>

@@ -36,7 +36,7 @@ export default function NotFound() {
           aria-label="Key pages"
           className="pt-4 border-t border-border flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-text-secondary"
         >
-          <Link href="/#pricing" className="hover:text-accent-text transition-colors">
+          <Link href="/sky-glass-iptv-subscription/" className="hover:text-accent-text transition-colors">
             Subscription Plans
           </Link>
           <Link href="/#devices" className="hover:text-accent-text transition-colors">
@@ -48,7 +48,7 @@ export default function NotFound() {
           <Link href="/reseller/" className="hover:text-accent-text transition-colors">
             Reseller Panel
           </Link>
-          <Link href="/#contact" className="hover:text-accent-text transition-colors">
+          <Link href="/contact/" className="hover:text-accent-text transition-colors">
             Contact Us
           </Link>
         </nav>

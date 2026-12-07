@@ -52,20 +52,42 @@ export const WA_MESSAGES = {
     'Hi Sky Glass IPTV, I need setup and login assistance for my device.',
   installSupportTeam:
     'Hi Sky Glass IPTV, please help me complete my IPTV player setup.',
+  contactHeroSupport:
+    'Hi Sky Glass IPTV, I need help with subscription, app download, or setup.',
+  contactSubEnquiry:
+    'Hi Sky Glass IPTV, I have a question about Standard and Premium plans.',
+  contactAppDownload:
+    'Hi Sky Glass IPTV, I need help downloading the Sky Glass app for my device.',
+  contactInstallSetup:
+    'Hi Sky Glass IPTV, I need help installing and setting up my IPTV player.',
+  contactAccountLogin:
+    'Hi Sky Glass IPTV, I need help with login, activation, or my account status.',
+  contactPlaybackHelp:
+    'Hi Sky Glass IPTV, I am experiencing streaming or playback issues and need help.',
+  contactResellerOpp:
+    'Hi Sky Glass IPTV, I want to discuss reseller panel access and credit options.',
+  contactClosingSupport:
+    'Hi Sky Glass IPTV, I need support with my subscription or device setup.',
+  subPageEnquire:
+    'Hi Sky Glass IPTV, I want to enquire about an IPTV subscription.',
+  subPageTrialAvailability:
+    'Hi Sky Glass IPTV, please confirm 24-hour free trial availability.',
+  subPageOrderQuestion:
+    'Hi Sky Glass IPTV, I have a question before ordering a subscription.',
   plans: {
     standard: {
-      '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Standard Plan (£10).',
-      '3m': 'Hi Sky Glass IPTV, I want to order the 3 Months Standard Plan (£20).',
-      '6m': 'Hi Sky Glass IPTV, I want to order the 6 Months Standard Plan (£30).',
+      '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Standard Plan (£8.50 with 15% off).',
+      '3m': 'Hi Sky Glass IPTV, I want to order the 3 Months Standard Plan (£17 with 15% off).',
+      '6m': 'Hi Sky Glass IPTV, I want to order the 6 Months Standard Plan (£25.50 with 15% off).',
       '12m':
-        'Hi Sky Glass IPTV, I want to order the 12 Months Standard Plan (£50).',
+        'Hi Sky Glass IPTV, I want to order the 12 Months Standard Plan (£42.50 with 15% off).',
     },
     premium: {
-      '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Premium Plan (£15).',
-      '3m': 'Hi Sky Glass IPTV, I want to order the 3 Months Premium Plan (£30).',
-      '6m': 'Hi Sky Glass IPTV, I want to order the 6 Months Premium Plan (£50).',
+      '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Premium Plan (£12.75 with 15% off).',
+      '3m': 'Hi Sky Glass IPTV, I want to order the 3 Months Premium Plan (£25.50 with 15% off).',
+      '6m': 'Hi Sky Glass IPTV, I want to order the 6 Months Premium Plan (£42.50 with 15% off).',
       '12m':
-        'Hi Sky Glass IPTV, I want to order the 12 Months Premium Plan (£80).',
+        'Hi Sky Glass IPTV, I want to order the 12 Months Premium Plan (£68 with 15% off).',
     },
   },
 } as const;

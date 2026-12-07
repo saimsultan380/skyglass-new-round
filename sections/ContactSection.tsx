@@ -141,9 +141,14 @@ export default function ContactSection() {
             </span>
           </div>
 
-          <Button variant="text" href="#pricing" className="flex-shrink-0">
-            Compare Plans First
-          </Button>
+          <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+            <Button variant="secondary" href="/contact/">
+              Open Enquiry Form
+            </Button>
+            <Button variant="text" href="#pricing">
+              Compare Plans First
+            </Button>
+          </div>
         </div>
       </div>
     </section>

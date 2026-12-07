@@ -46,8 +46,8 @@ export default function TierToggle({ layoutId = 'tier-pill-indicator' }: TierTog
     >
       {(
         [
-          { id: 'standard', label: 'Standard', hint: 'From £10' },
-          { id: 'premium', label: 'Premium', hint: 'From £15' },
+          { id: 'standard', label: 'Standard', hint: 'From £8.50' },
+          { id: 'premium', label: 'Premium', hint: 'From £12.75' },
         ] as const
       ).map((option) => {
         const isActive = tier === option.id;

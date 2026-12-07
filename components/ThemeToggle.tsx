@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getSavedTheme, setTheme, watchSystemTheme, type Theme } from '@/lib/theme';
+import { getSavedTheme, setTheme, type Theme } from '@/lib/theme';
 
 export default function ThemeToggle() {
   const [currentTheme, setCurrentTheme] = useState<Theme>('light');
@@ -10,12 +10,6 @@ export default function ThemeToggle() {
   useEffect(() => {
     setCurrentTheme(getSavedTheme());
     setMounted(true);
-
-    const unwatch = watchSystemTheme((sysTheme) => {
-      setCurrentTheme(sysTheme);
-    });
-
-    return unwatch;
   }, []);
 
   const handleToggle = () => {

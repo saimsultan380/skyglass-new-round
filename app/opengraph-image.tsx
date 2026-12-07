@@ -103,7 +103,7 @@ export default function OpenGraphImage() {
             }}
           >
             <span>Smart TV • Firestick • Android • iOS • Windows • MAG • Enigma2</span>
-            <span style={{ color: '#FE9024' }}>From £10/mo</span>
+            <span style={{ color: '#FE9024' }}>From £8.50/mo • 15% Off</span>
           </div>
         </div>
       </div>
