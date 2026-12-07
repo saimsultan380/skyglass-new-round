@@ -12,7 +12,7 @@ export default function Troubleshooting() {
   useSectionReveal(sectionRef);
 
   return (
-    <section ref={sectionRef} id="troubleshooting" className="py-16 sm:py-24 lg:py-28">
+    <section ref={sectionRef} id="troubleshooting" data-ga-section="troubleshooting" className="py-16 sm:py-24 lg:py-28">
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left 4 Columns */}

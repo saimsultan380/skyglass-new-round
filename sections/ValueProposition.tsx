@@ -10,7 +10,7 @@ export default function ValueProposition() {
   useSectionReveal(sectionRef);
 
   return (
-    <section ref={sectionRef} className="py-12 sm:py-16 lg:py-20">
+    <section ref={sectionRef} data-ga-section="value_proposition" className="py-12 sm:py-16 lg:py-20">
       <div className="site-container">
         <div className="rounded-[32px] sky-frame-border-raised bg-bg-raised p-7 sm:p-10 lg:p-14 shadow-soft">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

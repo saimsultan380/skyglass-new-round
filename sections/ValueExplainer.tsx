@@ -50,7 +50,7 @@ export default function ValueExplainer() {
   useSectionReveal(sectionRef);
 
   return (
-    <section ref={sectionRef} id="trial" className="py-16 sm:py-24 lg:py-28">
+    <section ref={sectionRef} id="trial" data-ga-section="value_explainer" className="py-16 sm:py-24 lg:py-28">
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left 5 Columns */}

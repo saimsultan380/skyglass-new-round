@@ -19,6 +19,7 @@ import HowItWorks from '@/sections/HowItWorks';
 import ResellerProgram from '@/sections/ResellerProgram';
 import Troubleshooting from '@/sections/Troubleshooting';
 import BenefitsGlance from '@/sections/BenefitsGlance';
+import Testimonials from '@/sections/Testimonials';
 import FAQ from '@/sections/FAQ';
 import ContactSection from '@/sections/ContactSection';
 
@@ -127,6 +128,7 @@ export default function Home() {
         <ResellerProgram />
         <Troubleshooting />
         <BenefitsGlance />
+        <Testimonials index="12" surface="base" />
         <FAQ />
         <ContactSection />
       </main>

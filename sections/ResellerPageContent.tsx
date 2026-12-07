@@ -7,6 +7,7 @@ import Button from '@/components/Button';
 import SectionHeader from '@/components/SectionHeader';
 import RealisticIcon from '@/components/RealisticIcon';
 import Accordion, { AccordionItem } from '@/components/Accordion';
+import Testimonials from '@/sections/Testimonials';
 import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
 import {
   comparisonVsRegularRows,
@@ -101,6 +102,7 @@ export default function ResellerPageContent() {
       <section
         id="top"
         ref={heroRef}
+        data-ga-section="reseller_hero"
         className="relative pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden"
       >
         <div
@@ -362,7 +364,7 @@ export default function ResellerPageContent() {
       {/* =====================================================================
           02. CHOOSE YOUR STARTING PACKAGE (120 / 240 / 360+ CREDITS)
           ===================================================================== */}
-      <section ref={packagesRef} id="packages" className="py-16 sm:py-24 lg:py-28">
+      <section ref={packagesRef} id="packages" data-ga-section="reseller_packages" className="py-16 sm:py-24 lg:py-28">
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 items-end">
             <div data-reveal className="lg:col-span-7">
@@ -473,7 +475,7 @@ export default function ResellerPageContent() {
       {/* =====================================================================
           03. HOW THE CREDIT SYSTEM WORKS & DO CREDITS EXPIRE?
           ===================================================================== */}
-      <section ref={creditRef} id="credit-system" className="py-16 sm:py-24 bg-bg-raised">
+      <section ref={creditRef} id="credit-system" data-ga-section="reseller_credits" className="py-16 sm:py-24 bg-bg-raised">
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12 items-end">
             <div data-reveal className="lg:col-span-7">
@@ -580,7 +582,7 @@ export default function ResellerPageContent() {
       {/* =====================================================================
           04. MANAGE YOUR CUSTOMERS THROUGH ONE IPTV RESELLER PANEL
           ===================================================================== */}
-      <section ref={panelRef} id="panel-features" className="py-16 sm:py-24 lg:py-28">
+      <section ref={panelRef} id="panel-features" data-ga-section="reseller_panel" className="py-16 sm:py-24 lg:py-28">
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 items-end">
             <div data-reveal className="lg:col-span-7">
@@ -869,7 +871,7 @@ export default function ResellerPageContent() {
       {/* =====================================================================
           08. RESELLER SUPPORT AND ASSISTANCE
           ===================================================================== */}
-      <section ref={supportRef} className="py-16 sm:py-24 lg:py-28">
+      <section ref={supportRef} data-ga-section="reseller_support" className="py-16 sm:py-24 lg:py-28">
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div data-reveal className="lg:col-span-5 space-y-5">
@@ -949,13 +951,18 @@ export default function ResellerPageContent() {
       </section>
 
       {/* =====================================================================
-          10. CLOSING UK RESELLER BANNER
+          10. VERIFIED CLIENT WHATSAPP FEEDBACK
           ===================================================================== */}
-      <section ref={closingRef} className="py-16 sm:py-24 bg-bg-base">
+      <Testimonials index="10" surface="base" id="reseller-reviews" />
+
+      {/* =====================================================================
+          11. CLOSING UK RESELLER BANNER
+          ===================================================================== */}
+      <section ref={closingRef} data-ga-section="reseller_cta" className="py-16 sm:py-24 bg-bg-raised">
         <div className="site-container">
           <div
             data-reveal
-            className="rounded-[34px] sky-frame-border-raised bg-bg-raised p-7 sm:p-10 lg:p-14 shadow-glow grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            className="rounded-[34px] sky-frame-border bg-bg-base p-7 sm:p-10 lg:p-14 shadow-glow grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
             <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center gap-3">

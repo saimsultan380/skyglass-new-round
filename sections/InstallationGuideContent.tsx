@@ -8,6 +8,7 @@ import SectionHeader from '@/components/SectionHeader';
 import RealisticIcon from '@/components/RealisticIcon';
 import DeviceRow from '@/components/DeviceRow';
 import Accordion, { AccordionItem } from '@/components/Accordion';
+import Testimonials from '@/sections/Testimonials';
 import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
 import {
   credentialRows,
@@ -173,6 +174,7 @@ export default function InstallationGuideContent() {
       <section
         id="top"
         ref={heroRef}
+        data-ga-section="installation_guide_hero"
         className="relative pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden"
       >
         <div
@@ -772,18 +774,23 @@ export default function InstallationGuideContent() {
       </section>
 
       {/* =====================================================================
-          07. NEED HELP & GET SETUP ASSISTANCE
+          07. VERIFIED CLIENT WHATSAPP SETUPS
           ===================================================================== */}
-      <section ref={helpRef} id="setup-assistance" className="py-16 sm:py-24 bg-bg-raised">
+      <Testimonials index="07" surface="raised" id="client-setups" />
+
+      {/* =====================================================================
+          08. NEED HELP & GET SETUP ASSISTANCE
+          ===================================================================== */}
+      <section ref={helpRef} id="setup-assistance" data-ga-section="installation_guide_support" className="py-16 sm:py-24 bg-bg-base">
         <div className="site-container">
           <div
             data-reveal
-            className="rounded-[34px] sky-frame-border bg-bg-base p-7 sm:p-10 lg:p-12 shadow-glow grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+            className="rounded-[34px] sky-frame-border bg-bg-raised p-7 sm:p-10 lg:p-12 shadow-glow grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
           >
             {/* Left 7 Columns */}
             <div className="lg:col-span-7 space-y-5">
               <SectionHeader
-                index="07"
+                index="08"
                 eyebrow="INSTALLATION HELP"
                 title="Need Help with Your Sky Glass IPTV App Installation?"
               />

@@ -106,7 +106,7 @@ export default function WhatIs() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-24 lg:py-28 bg-bg-raised">
+    <section ref={sectionRef} data-ga-section="what_is" className="py-16 sm:py-24 lg:py-28 bg-bg-raised">
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column */}

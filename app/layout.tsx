@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { themeScript } from '@/lib/theme';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -100,6 +101,7 @@ export default function RootLayout({
         </a>
         {children}
         <FloatingWhatsApp />
+        <GoogleAnalytics />
       </body>
     </html>
   );

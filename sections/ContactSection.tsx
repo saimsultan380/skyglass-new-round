@@ -68,7 +68,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 lg:mb-14 items-end">
           <div data-reveal className="lg:col-span-7">
             <SectionHeader
-              index="13"
+              index="14"
               eyebrow="GET IN TOUCH"
               title="Contact Us & Start Streaming With Sky Glass IPTV"
             />

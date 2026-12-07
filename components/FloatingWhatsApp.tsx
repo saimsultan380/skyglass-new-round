@@ -10,11 +10,15 @@ export default function FloatingWhatsApp() {
   const href = getWhatsAppUrl(WA_MESSAGES.generalFloating);
 
   return (
-    <div className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-nav flex items-center gap-3">
+    <div
+      data-ga-location="floating"
+      className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-nav flex items-center gap-3"
+    >
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        data-ga-text="WhatsApp Us"
         aria-label={`Chat with us on WhatsApp (${WHATSAPP_NUMBER_DISPLAY})`}
         className="group flex items-center gap-2.5 rounded-full bg-[#25D366] p-3.5 sm:pl-4 sm:pr-5 text-white shadow-[0_12px_30px_-6px_rgba(37,211,102,0.55)] ring-2 ring-white/80 dark:ring-[#101322]/90 transition-all duration-200 ease-editorial hover:-translate-y-1 hover:bg-[#20BD5A] hover:shadow-[0_16px_36px_-6px_rgba(37,211,102,0.65)] active:translate-y-0"
       >

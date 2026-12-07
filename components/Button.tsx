@@ -63,7 +63,7 @@ export default function Button({
 
     if (isInternalRoute) {
       return (
-        <Link href={href} onClick={onClick} className={classes}>
+        <Link href={href} onClick={onClick} data-ga-cta="true" className={classes}>
           {inner}
         </Link>
       );
@@ -73,6 +73,7 @@ export default function Button({
       <a
         href={href}
         onClick={onClick}
+        data-ga-cta="true"
         className={classes}
         {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
@@ -82,7 +83,7 @@ export default function Button({
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} data-ga-cta="true" className={classes}>
       <span>{children}</span>
     </button>
   );
