@@ -26,16 +26,16 @@ import ContactSection from '@/sections/ContactSection';
 const CANONICAL_URL = 'https://skyglassiptv-app.com/';
 
 export const metadata: Metadata = {
-  title: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+  title: 'Sky Glass IPTV App & Buy UK IPTV Subscription',
   description:
-    'Buy Sky Glass IPTV! Download IPTV Skyglass app, compare UK IPTV subscription plans, check compatible devices and get simple Sky glass setup guide. Contact Us!',
+    'Buy Sky Glass IPTV, download the Skyglass app, compare UK IPTV subscription plans, check compatible devices and get a simple Sky Glass setup guide.',
   alternates: {
     canonical: CANONICAL_URL,
   },
   openGraph: {
-    title: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+    title: 'Sky Glass IPTV App & Buy UK IPTV Subscription',
     description:
-      'Buy Sky Glass IPTV! Download IPTV Skyglass app, compare UK IPTV subscription plans, check compatible devices and get simple Sky glass setup guide. Contact Us!',
+      'Buy Sky Glass IPTV, download the Skyglass app, compare UK IPTV subscription plans, check compatible devices and get a simple Sky Glass setup guide.',
     url: CANONICAL_URL,
     siteName: 'Sky Glass IPTV',
     type: 'website',
@@ -45,15 +45,15 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+        alt: 'Sky Glass IPTV App & Buy UK IPTV Subscription',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+    title: 'Sky Glass IPTV App & Buy UK IPTV Subscription',
     description:
-      'Buy Sky Glass IPTV! Download IPTV Skyglass app, compare UK IPTV subscription plans, check compatible devices and get simple Sky glass setup guide. Contact Us!',
+      'Buy Sky Glass IPTV, download the Skyglass app, compare UK IPTV subscription plans, check compatible devices and get a simple Sky Glass setup guide.',
     images: ['/opengraph-image'],
   },
 };
@@ -70,8 +70,8 @@ export default function Home() {
         logo: {
           '@type': 'ImageObject',
           url: 'https://skyglassiptv-app.com/images/logo-light.png',
-          width: 1267,
-          height: 353,
+          width: 880,
+          height: 178,
         },
         contactPoint: {
           '@type': 'ContactPoint',

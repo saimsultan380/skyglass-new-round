@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import Button from '@/components/Button';
+import HeroArtwork from '@/components/HeroArtwork';
 import SectionHeader from '@/components/SectionHeader';
 import RealisticIcon from '@/components/RealisticIcon';
 import Accordion, { AccordionItem } from '@/components/Accordion';
@@ -115,9 +116,9 @@ export default function ResellerPageContent() {
         />
 
         <div className="site-container relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left 7 Columns: Verbatim Hero Copy */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left 6 Columns: Verbatim Hero Copy */}
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div data-reseller-hero-fade className="eyebrow-pill w-fit">
                 <span className="h-2 w-2 rounded-full sky-gradient-bg" />
                 <span>UK IPTV RESELLER PROGRAMME</span>
@@ -180,86 +181,84 @@ export default function ResellerPageContent() {
               </div>
             </div>
 
-            {/* Right 5 Columns: Interactive Reseller Credit Allocation Visualizer */}
-            <div data-reseller-hero-fade className="lg:col-span-5">
-              <div className="rounded-[32px] sky-frame-border-raised bg-bg-raised p-6 sm:p-8 shadow-glow space-y-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <RealisticIcon name="reseller" tone="sky-spectrum" size="md" />
-                    <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text font-medium">
-                        CREDIT ALLOCATION PREVIEW
-                      </div>
-                      <div className="font-display text-lg font-medium text-text-primary">
-                        1 Credit = 1 Month
-                      </div>
-                    </div>
-                  </div>
-                  <span className="inline-flex rounded-full bg-bg-base border border-border px-3 py-1 font-mono text-[11px] text-text-primary">
-                    No Expiry
-                  </span>
-                </div>
+            {/* Right 6 Columns: Floating 3D Liquid Glass Reseller Platform Graphic */}
+            <div data-reseller-hero-fade className="lg:col-span-6">
+              <HeroArtwork
+                src="/images/skyglass-installation-guide-hero.webp"
+                alt="Sky Glass IPTV Reseller Platform supporting 22,000+ Live TV channels, HD/FHD/4K streaming, Movies, Sports, Series and EPG"
+                width={1440}
+                height={960}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+          </div>
 
-                {/* Balance Selector Pill */}
+          {/* Interactive Credit Allocation Preview Strip */}
+          <div
+            data-reseller-hero-fade
+            className="mt-10 rounded-[28px] sky-frame-border-raised bg-bg-raised p-5 sm:p-7 shadow-glow space-y-5"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <RealisticIcon name="reseller" tone="sky-spectrum" size="md" />
                 <div>
-                  <div className="eyebrow-mono text-[11px] mb-2">
-                    SELECT CREDIT BALANCE
+                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text font-medium">
+                    CREDIT ALLOCATION PREVIEW • 1 CREDIT = 1 MONTH
                   </div>
-                  <div
-                    role="group"
-                    aria-label="Preview credit balance"
-                    className="inline-flex w-fit items-center rounded-full border border-border bg-bg-base p-1 shadow-soft"
-                  >
-                    {previewBalances.map((bal) => {
-                      const active = selectedCredits === bal;
-                      return (
-                        <button
-                          key={bal}
-                          type="button"
-                          onClick={() => setSelectedCredits(bal)}
-                          aria-pressed={active}
-                          className={`relative z-10 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                            active ? 'text-white' : 'text-text-secondary hover:text-text-primary'
-                          }`}
-                        >
-                          {active && (
-                            <motion.span
-                              layoutId="reseller-credit-pill"
-                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                              className="absolute inset-0 -z-10 rounded-full sky-gradient-bg shadow-sm"
-                            />
-                          )}
-                          <span>{bal} Credits</span>
-                        </button>
-                      );
-                    })}
+                  <div className="font-display text-base sm:text-lg font-medium text-text-primary">
+                    Minimum starting balance: 120 credits • Unused credits do not expire
                   </div>
-                </div>
-
-                {/* Equivalent Subscriptions Breakdown */}
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { months: 1, label: '1-Month Accounts' },
-                    { months: 3, label: '3-Month Accounts' },
-                    { months: 6, label: '6-Month Accounts' },
-                    { months: 12, label: '12-Month Accounts' },
-                  ].map((tier) => (
-                    <div
-                      key={tier.months}
-                      className="rounded-2xl border border-border bg-bg-base p-3.5 shadow-soft"
-                    >
-                      <span className="block font-display text-2xl font-medium tracking-[-0.03em] text-text-primary">
-                        {selectedCredits / tier.months}
-                      </span>
-                      <span className="text-xs text-text-secondary">{tier.label}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="rounded-2xl sky-gradient-soft border border-border px-4 py-3 text-xs text-text-secondary leading-relaxed">
-                  Minimum starting balance: <strong className="font-medium text-text-primary">120 credits</strong>. Unused credits do not expire.
                 </div>
               </div>
+
+              <div
+                role="group"
+                aria-label="Preview credit balance"
+                className="inline-flex w-fit flex-wrap items-center rounded-full border border-border bg-bg-base p-1 shadow-soft"
+              >
+                {previewBalances.map((bal) => {
+                  const active = selectedCredits === bal;
+                  return (
+                    <button
+                      key={bal}
+                      type="button"
+                      onClick={() => setSelectedCredits(bal)}
+                      aria-pressed={active}
+                      className={`relative z-10 rounded-full px-3.5 sm:px-4 py-1.5 text-xs font-medium transition-colors ${
+                        active ? 'text-white' : 'text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="reseller-credit-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 -z-10 rounded-full sky-gradient-bg shadow-sm"
+                        />
+                      )}
+                      <span>{bal} Credits</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { months: 1, label: '1-Month Accounts' },
+                { months: 3, label: '3-Month Accounts' },
+                { months: 6, label: '6-Month Accounts' },
+                { months: 12, label: '12-Month Accounts' },
+              ].map((tier) => (
+                <div
+                  key={tier.months}
+                  className="rounded-2xl border border-border bg-bg-base p-3.5 shadow-soft flex items-baseline justify-between gap-2"
+                >
+                  <span className="text-xs text-text-secondary">{tier.label}</span>
+                  <span className="font-display text-2xl font-medium tracking-[-0.03em] text-text-primary">
+                    {selectedCredits / tier.months}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

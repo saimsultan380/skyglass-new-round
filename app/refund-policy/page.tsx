@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: CANONICAL_URL,
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
   openGraph: {
     title: 'Refund Policy | Sky Glass IPTV',
     description:

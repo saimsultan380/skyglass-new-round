@@ -262,8 +262,8 @@ export default function InstallationGuideContent() {
             {/* Right 6 Columns: Floating 3D Liquid Glass Setup Graphic */}
             <div data-guide-hero-fade className="lg:col-span-6">
               <HeroArtwork
-                src="/images/skyglass-installation-guide-hero.webp"
-                alt="Sky Glass IPTV app interface with 22,000+ live channels, HD/FHD/4K streaming, VOD movies, sports, series and EPG guide"
+                src="/images/skyglass-installation-liquid-glass-hero.webp"
+                alt="Sky Glass IPTV device setup guide for Fire TV, Smart TV, Android and iOS with Fire TV Downloader code 9557305"
                 width={1440}
                 height={960}
                 sizes="(max-width: 1024px) 100vw, 50vw"

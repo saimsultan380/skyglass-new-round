@@ -8,14 +8,14 @@ import { resellerFaqs } from '@/lib/resellerData';
 const CANONICAL_URL = 'https://skyglassiptv-app.com/reseller/';
 
 export const metadata: Metadata = {
-  title: 'Become Sky Glass IPTV Reseller UK | Buy IPTV Reseller Plans',
+  title: 'Sky Glass IPTV Reseller UK: Buy IPTV Reseller Plans',
   description:
     'Explore Sky Glass IPTV reseller options in the UK. Use our private panel to manage customer accounts, track renewals and choose credit plans from 120 credits',
   alternates: {
     canonical: CANONICAL_URL,
   },
   openGraph: {
-    title: 'Become Sky Glass IPTV Reseller UK | Buy IPTV Reseller Plans',
+    title: 'Sky Glass IPTV Reseller UK: Buy IPTV Reseller Plans',
     description:
       'Explore Sky Glass IPTV reseller options in the UK. Use our private panel to manage customer accounts, track renewals and choose credit plans from 120 credits',
     url: CANONICAL_URL,
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Become Sky Glass IPTV Reseller UK | Buy IPTV Reseller Plans',
+        alt: 'Sky Glass IPTV Reseller UK: Buy IPTV Reseller Plans',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Become Sky Glass IPTV Reseller UK | Buy IPTV Reseller Plans',
+    title: 'Sky Glass IPTV Reseller UK: Buy IPTV Reseller Plans',
     description:
       'Explore Sky Glass IPTV reseller options in the UK. Use our private panel to manage customer accounts, track renewals and choose credit plans from 120 credits',
     images: ['/opengraph-image'],

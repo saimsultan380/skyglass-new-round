@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">SkyGlass IPTV glass playmark favicon</title>
+<desc id="desc">A transparent glass-gradient rounded-square mark with a luminous play symbol and no wording.</desc>
+<defs>
+  <linearGradient id="rim" x1=".08" y1=".06" x2=".94" y2=".96">
+    <stop offset="0" stop-color="#ff9459"/>
+    <stop offset=".34" stop-color="#ef3c9b"/>
+    <stop offset=".68" stop-color="#8847ef"/>
+    <stop offset="1" stop-color="#2167ef"/>
+  </linearGradient>
+  <linearGradient id="glass" x1=".15" y1="0" x2=".84" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".56"/>
+    <stop offset=".48" stop-color="#faf8ff" stop-opacity=".19"/>
+    <stop offset="1" stop-color="#dcd8ff" stop-opacity=".27"/>
+  </linearGradient>
+  <linearGradient id="play" x1=".1" y1=".08" x2=".88" y2=".92">
+    <stop offset="0" stop-color="#ff974f"/>
+    <stop offset=".33" stop-color="#f22c9b"/>
+    <stop offset=".68" stop-color="#8743ee"/>
+    <stop offset="1" stop-color="#2567ef"/>
+  </linearGradient>
+  <linearGradient id="playShine" x1=".12" y1="0" x2=".85" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".68"/>
+    <stop offset=".42" stop-color="#ffffff" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".31"/>
+  </linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".06"/>
+    <stop offset=".48" stop-color="#ffffff" stop-opacity=".94"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#6245c7" flood-opacity=".20"/>
+  </filter>
+  <filter id="playShadow" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#733dd2" flood-opacity=".25"/>
+  </filter>
+</defs>
+<g filter="url(#shadow)">
+  <rect x="48" y="48" width="416" height="416" rx="132" fill="url(#glass)" stroke="url(#rim)" stroke-width="13"/>
+  <rect x="62" y="62" width="388" height="388" rx="119" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="3"/>
+  <path d="M112 132 C137 91 177 78 229 78 H350" fill="none" stroke="url(#shine)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+  <path d="M82 318 C97 371 138 413 191 427" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#playShadow)">
+    <path d="M193 143 C178 143 168 155 168 173 V339 C168 359 190 371 208 360 L358 276 C375 266 375 246 358 236 L208 152 C203 148 198 143 193 143 Z" fill="url(#play)" stroke="#ffffff" stroke-opacity=".9" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M190 164 C184 164 180 170 180 178 V332 C180 343 190 349 200 343 L342 263 C350 258 350 253 342 248 L200 168 C197 166 193 164 190 164 Z" fill="url(#playShine)" opacity=".52"/>
+    <path d="M185 181 V327" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g>
+</svg>

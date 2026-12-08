@@ -33,12 +33,13 @@ const isStaging =
 export const metadata: Metadata = {
   metadataBase: new URL('https://skyglassiptv-app.com'),
   applicationName: 'Sky Glass IPTV',
-  title: 'Sky Glass IPTV | Sky Glass App IPTV & Buy IPTV Subscription',
+  title: 'Sky Glass IPTV App & Buy UK IPTV Subscription',
   description:
-    'Buy Sky Glass IPTV! Download IPTV Skyglass app, compare UK IPTV subscription plans, check compatible devices and get simple Sky glass setup guide. Contact Us!',
+    'Buy Sky Glass IPTV, download the Skyglass app, compare UK IPTV subscription plans, check compatible devices and get a simple Sky Glass setup guide.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/skyglass-favicon-icon.svg', type: 'image/svg+xml' },
       { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
