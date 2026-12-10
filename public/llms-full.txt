@@ -1,0 +1,76 @@
+# Sky Glass IPTV — Full Documentation (`llms-full.txt`)
+
+Canonical Website: `https://skyglassiptv-app.com/`
+Language / Region: `en-GB` (United Kingdom)
+Support WhatsApp: `+44 7848 476242` (`https://wa.me/447848476242`)
+
+---
+
+## 1. Service Overview
+
+Sky Glass IPTV provides UK IPTV subscription plans, 24-hour free trial enquiries, compatible player setup instructions, and a credit-based reseller panel.
+
+Key platform highlights:
+- **Live TV**: 22,000+ channels (UK entertainment, sports, news, movies, kids, documentaries)
+- **On-Demand (VOD)**: 100,000+ movies & TV series
+- **Streaming Quality**: HD, Full HD & 4K (dependent on device capability and broadband speed)
+- **Guide & Replay**: Electronic Programme Guide (EPG) & Catch-Up TV
+- **Support**: 24/7 customer and technical setup assistance via WhatsApp
+
+---
+
+## 2. Subscription Plans & Pricing (15% Discount Applied)
+
+### Standard Tier
+| Duration | Original Price | Current Price (15% Off) | Monthly Equivalent |
+| --- | --- | --- | --- |
+| 1 Month | £10 | **£8.50** | £8.50/month |
+| 3 Months | £20 | **£17** | £5.67/month |
+| 6 Months | £30 | **£25.50** | £4.25/month |
+| 12 Months | £50 | **£42.50** | £3.54/month |
+
+### Premium Tier
+| Duration | Original Price | Current Price (15% Off) | Monthly Equivalent |
+| --- | --- | --- | --- |
+| 1 Month | £15 | **£12.75** | £12.75/month |
+| 3 Months | £30 | **£25.50** | £8.50/month |
+| 6 Months | £50 | **£42.50** | £7.08/month |
+| 12 Months | £80 | **£68** | £5.67/month |
+
+Compare full details: `https://skyglassiptv-app.com/sky-glass-iptv-subscription/`
+
+---
+
+## 3. Supported Devices & Recommended IPTV Players
+
+- **Supported Platforms**: Amazon Firestick / Fire TV, Samsung & LG Smart TVs, Android TV / Android Box / Android Smartphones, Apple iPhone / iPad / Apple TV, Windows PC, MAG Box, and Enigma2.
+- **Supported Players**: TiviMate, IPTV Smarters Pro, IBO Player, XCIPTV, and compatible M3U / Xtream Codes API players.
+- **Amazon Firestick / Fire TV Downloader Code**: `9557305` *(for Downloader app installation only; login credentials are issued separately upon trial or subscription activation)*.
+
+Full setup walkthroughs: `https://skyglassiptv-app.com/installation-guide/`
+
+---
+
+## 4. Reseller Programme
+
+- **Panel**: Private Sky Glass IPTV reseller panel
+- **Minimum Starting Balance**: 120 credits
+- **Credit Value**: `1 credit = 1 month` of eligible customer subscription access
+- **Expiry**: Unused credits do not expire
+- **Capabilities**: Create customer accounts, manage renewals, monitor expiry dates, and track credit balances
+
+More details: `https://skyglassiptv-app.com/reseller/`
+
+---
+
+## 5. Contact & Support
+
+- **Primary Channel**: WhatsApp (`+44 7848 476242`)
+- **Enquiry Topics**: New subscriptions, 24-hour free trial requests, app downloads & Firestick setup, login/account activation, playback troubleshooting, and reseller enquiries.
+- **Contact Page**: `https://skyglassiptv-app.com/contact/`
+
+---
+
+## 6. Legal & Brand Non-Affiliation Notice
+
+Sky Glass IPTV operates independently and is **not** affiliated with, sponsored by, or endorsed by Sky UK Limited, Comcast Corporation, or official Sky Glass television hardware. Legal pages (`/privacy-policy/`, `/terms-of-service/`, `/refund-policy/`, `/disclaimer/`) are marked `noindex, follow`.

@@ -1,0 +1,33 @@
+# Sky Glass IPTV
+
+> Official information hub for Sky Glass IPTV UK (`https://skyglassiptv-app.com/`): compare UK 4K IPTV subscription plans, request a 24-hour free trial, follow step-by-step device installation guides, or apply for the credit-based IPTV reseller panel.
+
+Sky Glass IPTV is an independent IPTV service and setup guide platform and is not affiliated with, endorsed by, or associated with Sky UK Limited, Comcast Corporation, or official Sky Glass television hardware.
+
+## Core Pages
+
+- [Home — Sky Glass IPTV UK](https://skyglassiptv-app.com/): Overview of 4K IPTV UK streaming, Standard & Premium subscription plans (15% discount applied), supported devices, player apps, testimonials, and FAQs.
+- [Subscription Plans & Pricing](https://skyglassiptv-app.com/sky-glass-iptv-subscription/): Full comparison of Standard (`£8.50`–`£42.50`) and Premium (`£12.75`–`£68`) plans with 15% discount, monthly equivalents, 24-hour free trial checklist, and ordering steps.
+- [Installation & Setup Guide](https://skyglassiptv-app.com/installation-guide/): Step-by-step setup guides for Amazon Firestick / Fire TV (Downloader code `9557305`), Samsung & LG Smart TVs, Android TV, iOS, Windows, and MAG / Enigma2 boxes.
+- [Reseller Panel Programme](https://skyglassiptv-app.com/reseller/): Private UK IPTV reseller panel details, 120-credit starting balance (`1 credit = 1 month`, unused credits do not expire), and application process.
+- [Contact & Support](https://skyglassiptv-app.com/contact/): 24/7 UK customer and technical support via WhatsApp (`+44 7848 476242`), pre-support troubleshooting checks, and enquiry form.
+
+## Key Facts
+
+- **Catalogue**: 22,000+ live TV channels, 100,000+ movies & series, HD/FHD/4K streaming, EPG, and Catch-Up TV.
+- **Standard Plans (15% Off)**: 1 Month `£8.50` (was `£10`), 3 Months `£17` (was `£20`), 6 Months `£25.50` (was `£30`), 12 Months `£42.50` (`£3.54/mo`, was `£50`).
+- **Premium Plans (15% Off)**: 1 Month `£12.75` (was `£15`), 3 Months `£25.50` (was `£30`), 6 Months `£42.50` (was `£50`), 12 Months `£68` (`£5.67/mo`, was `£80`).
+- **Compatible Devices**: Smart TV (Samsung, LG), Amazon Firestick / Fire TV, Android TV & Mobile, iPhone / iPad (iOS), Windows PC, MAG Box, Enigma2.
+- **Firestick Downloader Code**: `9557305` (app download code only — not a subscription login).
+- **Direct Support (WhatsApp)**: `+44 7848 476242` (`https://wa.me/447848476242`).
+
+## Extended Reference
+
+- [Full LLM Documentation](https://skyglassiptv-app.com/llms-full.txt): Complete structured reference covering plans, setup prerequisites, player apps, reseller credits, and policies.
+
+## Legal & Policy Pages
+
+- [Privacy Policy](https://skyglassiptv-app.com/privacy-policy/)
+- [Terms of Service](https://skyglassiptv-app.com/terms-of-service/)
+- [Refund Policy](https://skyglassiptv-app.com/refund-policy/)
+- [Affiliation & Legal Disclaimer](https://skyglassiptv-app.com/disclaimer/)
