@@ -48,6 +48,9 @@ export default function NotFound() {
           <Link href="/reseller/" className="hover:text-accent-text transition-colors">
             Reseller Panel
           </Link>
+          <Link href="/blog/" className="hover:text-accent-text transition-colors">
+            Blog &amp; Guides
+          </Link>
           <Link href="/contact/" className="hover:text-accent-text transition-colors">
             Contact Us
           </Link>

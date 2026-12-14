@@ -43,6 +43,17 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Blog slug aliases -> canonical root article URLs
+      {
+        source: '/blog/skyglass-iptv-on-iphone',
+        destination: '/skyglass-iptv-on-iphone/',
+        permanent: true,
+      },
+      {
+        source: '/blog/sky-glass-iptv-keeps-buffering',
+        destination: '/sky-glass-iptv-keeps-buffering/',
+        permanent: true,
+      },
     ];
   },
   async headers() {

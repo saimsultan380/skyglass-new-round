@@ -74,6 +74,12 @@ export const WA_MESSAGES = {
     'Hi Sky Glass IPTV, please confirm 24-hour free trial availability.',
   subPageOrderQuestion:
     'Hi Sky Glass IPTV, I have a question before ordering a subscription.',
+  iphoneBlogTrial:
+    'Hi Sky Glass IPTV, I want to request a 24-hour free trial for my iPhone.',
+  iphoneBlogSupport:
+    'Hi Sky Glass IPTV, I need help installing and setting up IPTV on my iPhone.',
+  bufferingBlogSupport:
+    'Hi Sky Glass IPTV, my IPTV stream keeps buffering and I need troubleshooting help.',
   plans: {
     standard: {
       '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Standard Plan (£8.50 with 15% off).',

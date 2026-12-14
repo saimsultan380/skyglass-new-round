@@ -10,14 +10,15 @@ const planLinks = [
   { label: 'Get a 24-hour Free Trial', href: '/#trial' },
   { label: 'How It Works (4 Steps)', href: '/#guide' },
   { label: 'Reseller Panel Programme', href: '/reseller/' },
+  { label: 'IPTV Blog & Guides', href: '/blog/' },
 ];
 
 const deviceLinks = [
   { label: 'Installation Guide', href: '/installation-guide/' },
+  { label: 'Install IPTV on iPhone', href: '/skyglass-iptv-on-iphone/' },
+  { label: 'Fix IPTV Buffering Guide', href: '/sky-glass-iptv-keeps-buffering/' },
   { label: 'Supported Devices', href: '/#devices' },
   { label: 'Best IPTV Players', href: '/#players' },
-  { label: 'Sky Glass for Android', href: '/#android' },
-  { label: 'Troubleshooting Guide', href: '/#troubleshooting' },
   { label: 'Frequently Asked Questions', href: '/#faq' },
   { label: 'Contact Support', href: '/contact/' },
 ];

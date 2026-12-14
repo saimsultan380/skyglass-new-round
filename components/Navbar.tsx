@@ -12,6 +12,7 @@ const navLinks = [
   { label: 'Subscription Plan', href: '/sky-glass-iptv-subscription/' },
   { label: 'Installation Guide', href: '/installation-guide/' },
   { label: 'Reseller', href: '/reseller/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
