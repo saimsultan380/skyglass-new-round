@@ -80,6 +80,10 @@ export const WA_MESSAGES = {
     'Hi Sky Glass IPTV, I need help installing and setting up IPTV on my iPhone.',
   bufferingBlogSupport:
     'Hi Sky Glass IPTV, my IPTV stream keeps buffering and I need troubleshooting help.',
+  firestickBlogSupport:
+    'Hi Sky Glass IPTV, I need help using Downloader code 9557305 on my Fire Stick.',
+  androidBlogSupport:
+    'Hi Sky Glass IPTV, I need help installing and setting up the Sky Glass app on Android.',
   plans: {
     standard: {
       '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Standard Plan (£8.50 with 15% off).',

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://skyglassiptv-app.com';
-  const lastModified = new Date('2026-12-14T00:00:00Z');
+  const lastModified = new Date('2026-12-15T00:00:00Z');
 
   return [
     {
@@ -43,6 +43,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/sky-glass-iptv-keeps-buffering/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/sky-glass-iptv-downloader-code-for-firestick/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/sky-glass-iptv-app-for-android/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,

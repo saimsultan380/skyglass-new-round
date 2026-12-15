@@ -73,6 +73,46 @@ export const blogPosts: BlogPostSummary[] = [
     imageHeight: 1108,
     imageAlt: 'Sky Glass IPTV Keeps Buffering? Causes and 12 Easy Fixes',
   },
+  {
+    slug: 'sky-glass-iptv-downloader-code-for-firestick',
+    href: '/sky-glass-iptv-downloader-code-for-firestick/',
+    seoTitle: 'Sky Glass IPTV Downloader Code for Fire Stick: Easy Set Up',
+    metaDescription:
+      'Use Sky Glass IPTV Downloader code 9557305 for Fire Stick. Follow easy steps to download, install and set up the app, with fixes for common errors and more.',
+    h1: 'Sky Glass IPTV Downloader Code for Fire Stick: Install Skyglass IPTV on Fire Stick',
+    category: 'Fire Stick & Downloader',
+    categoryKey: 'device-setup',
+    readTime: '8 min read',
+    publishedDate: '15 Dec 2026',
+    publishedIso: '2026-12-15T00:00:00Z',
+    tags: ['Code 9557305', 'Fire Stick 4K', 'Step-by-Step'],
+    icon: 'firestick',
+    tone: 'amber-rose',
+    image: '/skyglass-firestick-downloader-code-thumbnail.jpg',
+    imageWidth: 1971,
+    imageHeight: 1108,
+    imageAlt: 'Sky Glass IPTV Downloader Code for Fire Stick: Easy Set Up',
+  },
+  {
+    slug: 'sky-glass-iptv-app-for-android',
+    href: '/sky-glass-iptv-app-for-android/',
+    seoTitle: 'Sky Glass IPTV App for Android: Download & Install in Minutes',
+    metaDescription:
+      'Download and install the Sky Glass app for Android phones, tablets and Android TV. Follow simple setup steps, check compatibility and fix common issues.',
+    h1: 'Sky Glass IPTV App for Android: How to Download, Install and Set Up',
+    category: 'Android & Google TV',
+    categoryKey: 'device-setup',
+    readTime: '9 min read',
+    publishedDate: '15 Dec 2026',
+    publishedIso: '2026-12-15T00:00:00Z',
+    tags: ['Android APK', 'Google Play', 'Android TV'],
+    icon: 'android',
+    tone: 'emerald',
+    image: '/skyglass-iptv-android-install-thumbnail.jpg',
+    imageWidth: 1971,
+    imageHeight: 1108,
+    imageAlt: 'Sky Glass IPTV App for Android: Download & Install in Minutes',
+  },
 ];
 
 /* ============================================================================
@@ -887,5 +927,380 @@ export const bufferingFaqs: BlogFaqItem[] = [
   {
     q: '15. What should I do if Sky Glass IPTV still buffers after trying everything?',
     a: 'Record which channels are affected, note your device and IPTV player, test your internet connection and contact your provider. Ask them to check your account and investigate whether the affected streams have a wider problem.',
+  },
+];
+
+/* ============================================================================
+   BLOG 3 — SKY GLASS IPTV DOWNLOADER CODE FOR FIRE STICK (9557305)
+   ============================================================================ */
+
+export const firestickToc: BlogTocItem[] = [
+  { id: 'what-is-code', label: 'What Is Code 9557305?' },
+  { id: 'how-to-use-code', label: '7-Step Fire Stick Setup' },
+  { id: 'without-long-url', label: 'Skip Typing Long URLs' },
+  { id: 'code-not-working', label: 'Downloader Code Fixes' },
+  { id: 'compatible-devices', label: 'Compatible Devices' },
+  { id: 'is-code-safe', label: 'Safety Precautions' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+export const firestickOverviewTable = [
+  {
+    detail: 'Downloader code: 9557305',
+    purpose: 'Opens the Sky Glass app download destination.',
+  },
+  {
+    detail: 'Downloader app',
+    purpose: 'Allows you to enter the code and access the download.',
+  },
+  {
+    detail: 'Sky Glass app',
+    purpose: 'The application used for your IPTV setup.',
+  },
+  {
+    detail: 'Subscription details',
+    purpose: 'Connect your app to your IPTV account.',
+  },
+];
+
+export const firestickQuickSteps = [
+  'Install Downloader by AFTVnews.',
+  'Open the application.',
+  'Enter Sky Glass IPTV code 9557305.',
+  'Select Go.',
+  'Follow the supplied download and installation prompts.',
+  'Open the installed app.',
+  'Add your subscription details.',
+];
+
+export const firestickProblemsTable = [
+  {
+    problem: 'Code 9557305 does not open',
+    solution: 'Check the entered numbers and try again.',
+  },
+  {
+    problem: 'Downloader cannot load the page',
+    solution: 'Check your internet connection and retry.',
+  },
+  {
+    problem: 'Downloader is unavailable',
+    solution: 'Check the Amazon Appstore and device compatibility.',
+  },
+  {
+    problem: 'Installation permission is blocked',
+    solution: 'Review the available installation settings on your Fire TV.',
+  },
+  {
+    problem: 'App download stops',
+    solution: 'Check your Wi-Fi connection and available storage.',
+  },
+  {
+    problem: 'Installation fails',
+    solution: 'Confirm the file is compatible with your Fire TV model.',
+  },
+  {
+    problem: 'App does not appear',
+    solution: 'Restart Fire Stick and check your installed applications.',
+  },
+  {
+    problem: 'IPTV login is rejected',
+    solution: 'Check your subscription details with your provider.',
+  },
+];
+
+export const firestickDeviceTable = [
+  {
+    device: 'Amazon Fire TV Stick',
+    guidance: 'Use Downloader if your model supports the required installation method.',
+  },
+  {
+    device: 'Fire TV Stick 4K',
+    guidance: 'Check app and operating system compatibility.',
+  },
+  {
+    device: 'Fire TV Stick 4K Max',
+    guidance: 'Check whether the installation method is supported.',
+  },
+  {
+    device: 'Fire TV Cube',
+    guidance: 'Follow the compatible Fire TV installation instructions.',
+  },
+  {
+    device: 'Android TV',
+    guidance: 'Use the appropriate Android installation instructions instead.',
+  },
+  {
+    device: 'Android phone or tablet',
+    guidance: "Follow the provider's Android setup guide.",
+  },
+  {
+    device: 'iPhone or iPad',
+    guidance: 'Use a compatible iOS application and the relevant setup instructions.',
+  },
+];
+
+export const firestickSafetyChecks = [
+  'Use the code supplied for your Sky Glass app.',
+  'Check the download destination before installing anything.',
+  'Avoid unrelated files and suspicious download pages.',
+  'Do not enter your subscription password on an unfamiliar website.',
+  'Check the application permissions before accepting them.',
+  'Keep your Fire Stick software updated.',
+  'Avoid installing files that are not intended for your device.',
+];
+
+export const firestickFaqs: BlogFaqItem[] = [
+  {
+    q: '1. What is the Sky Glass IPTV Downloader code for Fire Stick?',
+    a: 'The Sky Glass IPTV Downloader code is 9557305. Enter it in the Downloader application on a compatible Fire Stick to access the supplied app download.',
+  },
+  {
+    q: '2. How do I use Sky Glass Downloader code 9557305?',
+    a: 'Install and open Downloader by AFTVnews, enter 9557305 in the code or URL field, select Go and follow the installation instructions displayed on your Fire Stick.',
+  },
+  {
+    q: '3. Is 9557305 the Sky Glass app download code?',
+    a: 'Yes. It is the Downloader code used to access the Sky Glass app download destination. It is not an IPTV username, password or subscription activation code.',
+  },
+  {
+    q: '4. Where do I enter the Sky Glass IPTV code on Firestick?',
+    a: 'Open Downloader on your Fire Stick. Find the URL or short-code field on its home screen, enter 9557305 and select Go.',
+  },
+  {
+    q: '5. Do I need to install Downloader before using the Sky Glass code?',
+    a: 'Yes. You need the Downloader application to enter and use the short code. You can search for Downloader by AFTVnews in the Amazon Appstore if it is available for your device.',
+  },
+  {
+    q: '6. Why is my Sky Glass IPTV Downloader code not working?',
+    a: 'Check that you entered 9557305 correctly and that your Fire Stick has an internet connection. If the download destination still does not open, contact your provider to check its availability.',
+  },
+  {
+    q: '7. Does the Sky Glass Downloader code activate my subscription?',
+    a: 'No. The code is used to access the application download. You need separate subscription or activation details to connect the app to your IPTV account.',
+  },
+  {
+    q: '8. Can I use the Sky Glass IPTV code on Fire TV Cube?',
+    a: 'The code is intended for compatible Fire TV devices, including supported Fire TV Cube models. Check that your device supports the required installation method before proceeding.',
+  },
+  {
+    q: "9. Why can't I find Developer Options on my Fire Stick?",
+    a: 'The menu can vary by Fire OS version and device model. On some compatible devices, you can reveal Developer Options by selecting your device name seven times under Settings and About. Some newer Fire TV devices do not offer traditional sideloading options.',
+  },
+  {
+    q: '10. Can I install Sky Glass IPTV on Fire Stick without Downloader?',
+    a: 'That depends on the installation options provided for your device. If the compatible app is available through the Amazon Appstore or another supported method, you may not need Downloader.',
+  },
+  {
+    q: '11. What should I do after installing the Sky Glass app?',
+    a: "Open the app and follow the provider's setup instructions. Depending on the supported login method, enter your username, password, server address or playlist information.",
+  },
+  {
+    q: '12. Is the Sky Glass IPTV Downloader code free?',
+    a: "Entering the Downloader code does not normally require a separate payment. However, access to the IPTV service may require a paid subscription. Check your provider's terms before purchasing.",
+  },
+  {
+    q: '13. Can I use 9557305 on my Android phone?',
+    a: 'The code is intended for the Downloader installation process on compatible Fire TV devices. For an Android phone, follow the separate Android installation instructions supplied by your provider.',
+  },
+  {
+    q: '14. Is Sky Glass IPTV an official Amazon or Sky service?',
+    a: 'The IPTV service discussed on this website is independent. It is not an official Amazon or Sky UK service and should not be confused with an official Sky product.',
+  },
+];
+
+/* ============================================================================
+   BLOG 4 — SKY GLASS IPTV APP FOR ANDROID: DOWNLOAD & INSTALL IN MINUTES
+   ============================================================================ */
+
+export const androidToc: BlogTocItem[] = [
+  { id: 'what-is-android-app', label: 'What Is Android App?' },
+  { id: 'how-to-download-android', label: 'Download & Install Steps' },
+  { id: 'setup-on-android', label: 'Set Up Subscription Details' },
+  { id: 'android-tv-install', label: 'Install on Android TV' },
+  { id: 'mobile-tips', label: 'Mobile & Tablet Tips' },
+  { id: 'phone-vs-tv', label: 'Android Phone vs TV' },
+  { id: 'android-fixes', label: 'Android Fixes' },
+  { id: 'apk-safety', label: 'APK Safety & Play Protect' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+export const androidDevicesTable = [
+  {
+    device: 'Android phone',
+    consideration: 'Use a compatible mobile application.',
+  },
+  {
+    device: 'Android tablet',
+    consideration: 'Check tablet and Android version compatibility.',
+  },
+  {
+    device: 'Android TV',
+    consideration: 'Choose an application designed for television screens.',
+  },
+  {
+    device: 'Android TV box',
+    consideration: "Check the device's operating system and app support.",
+  },
+  {
+    device: 'Android Smart TV',
+    consideration: 'Confirm that the TV supports the required application and installation method.',
+  },
+  {
+    device: 'Google TV device',
+    consideration: 'Check application availability and compatibility through its supported app store.',
+  },
+];
+
+export const androidPhoneVsTvTable = [
+  {
+    feature: 'Main control',
+    phone: 'Touchscreen',
+    tv: 'Remote control',
+  },
+  {
+    feature: 'Interface',
+    phone: 'Mobile layout',
+    tv: 'TV-friendly layout',
+  },
+  {
+    feature: 'Installation',
+    phone: 'Google Play or verified APK, if supported',
+    tv: 'Google Play or a compatible supported installation method',
+  },
+  {
+    feature: 'Screen',
+    phone: 'Smaller display',
+    tv: 'Large television screen',
+  },
+  {
+    feature: 'Compatibility',
+    phone: 'Depends on Android version and device',
+    tv: 'Depends on TV operating system and application support',
+  },
+];
+
+export const androidProblemsTable = [
+  {
+    problem: 'App download does not start',
+    action: 'Check your internet connection and download source.',
+  },
+  {
+    problem: 'APK will not install',
+    action: 'Check Android compatibility, storage and file integrity.',
+  },
+  {
+    problem: 'App says App Not Installed',
+    action: 'Check for an older conflicting version or an incompatible file.',
+  },
+  {
+    problem: 'App crashes on opening',
+    action: 'Restart your device and check for a compatible update.',
+  },
+  {
+    problem: 'Login details are rejected',
+    action: 'Recheck your account information and login method.',
+  },
+  {
+    problem: 'Playlist does not load',
+    action: 'Check the playlist details, internet connection and account status.',
+  },
+  {
+    problem: 'App is missing from Android TV',
+    action: 'Check whether the app supports your TV model.',
+  },
+  {
+    problem: 'Playback keeps stopping',
+    action: 'Test your connection and check whether the issue affects other apps.',
+  },
+];
+
+export const androidMobileTips = [
+  {
+    lead: 'Use a stable connection:',
+    text: 'Connect to reliable Wi-Fi or a suitable mobile data network.',
+  },
+  {
+    lead: 'Keep the app updated:',
+    text: 'Install compatible updates when provided through a trusted source.',
+  },
+  {
+    lead: 'Check screen orientation:',
+    text: 'Use the display mode supported by the application.',
+  },
+  {
+    lead: 'Manage mobile data:',
+    text: 'Streaming can use significant data, particularly at higher video quality.',
+  },
+  {
+    lead: 'Protect your account:',
+    text: 'Do not share your subscription login details publicly.',
+  },
+  {
+    lead: 'Close unused apps:',
+    text: 'Freeing device resources may help if your phone is running slowly.',
+  },
+];
+
+export const androidApkSafetyChecks = [
+  'Confirm that the download comes from a source you trust.',
+  'Check the application name and version.',
+  'Review the requested permissions.',
+  'Avoid files shared through unknown messages or websites.',
+  'Keep Google Play Protect enabled.',
+  'Do not ignore warnings about potentially harmful applications without verifying the file.',
+];
+
+export const androidFaqs: BlogFaqItem[] = [
+  {
+    q: '1. Is there a Sky Glass app for Android?',
+    a: "The Sky Glass IPTV service can be used on compatible Android devices through a supported application and the appropriate subscription setup. Check the app's availability and compatibility for your particular device.",
+  },
+  {
+    q: '2. How do I download the Sky Glass app for Android?',
+    a: 'Check whether your provider supplies a compatible application through Google Play or a verified Android download source. Follow the relevant installation instructions and confirm that the app supports your Android version.',
+  },
+  {
+    q: '3. Can I install Sky Glass IPTV on an Android phone?',
+    a: 'You can use the service on an Android phone if your provider supplies a compatible mobile application or supported player. You will also need the appropriate subscription details.',
+  },
+  {
+    q: '4. Does Sky Glass work on Android TV?',
+    a: 'It may work through a compatible TV application or supported IPTV player, depending on the device and service setup. Check Android TV compatibility before downloading.',
+  },
+  {
+    q: '5. How do I install the Sky Glass TV app for Android?',
+    a: "Open the Google Play Store on your compatible Android TV, search for the correct application and install it if available. If the app is distributed separately, follow your provider's verified TV installation instructions.",
+  },
+  {
+    q: '6. Can I use the Sky Glass app on an Android tablet?',
+    a: "Yes, if your provider's application supports your tablet and Android version. Check compatibility before downloading and use the relevant account setup instructions.",
+  },
+  {
+    q: '7. Is the Sky Glass Android app available on Google Play?',
+    a: 'Availability can vary by application and version. Check Google Play for the exact app supplied by your provider. If it is not listed, request the verified download instructions.',
+  },
+  {
+    q: '8. Can I download Sky Glass IPTV using an APK?',
+    a: "A compatible Android APK may be supplied through your provider's verified download route. Check the file source and device requirements before installing it.",
+  },
+  {
+    q: '9. What is the Sky Glass Downloader code for Android?',
+    a: 'The Downloader code previously supplied for this service is 9557305. It is a shortcut used in the Downloader application on compatible devices. It is not a universal Android phone APK link or subscription activation code. Confirm the correct download route for your Android device before using it.',
+  },
+  {
+    q: '10. Why is the Sky Glass app not installing on Android?',
+    a: 'Possible reasons include an incompatible APK, insufficient storage, an incomplete download or a conflict with an older app version. Check these issues before attempting another installation.',
+  },
+  {
+    q: '11. Can I use the same login details on Android TV and my phone?',
+    a: 'That depends on your subscription terms, application setup and permitted connections. Check with your provider before using multiple devices at the same time.',
+  },
+  {
+    q: '12. Do I need a separate IPTV subscription to use the Android app?',
+    a: 'Installing the application does not automatically provide IPTV access. You may need an active subscription and the login or playlist information supplied by your provider.',
+  },
+  {
+    q: '13. Is Sky Glass IPTV an official Sky UK app?',
+    a: 'No. The independent IPTV service discussed on this website is not an official Sky UK application and is not affiliated with Sky Group.',
   },
 ];

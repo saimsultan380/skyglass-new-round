@@ -72,7 +72,7 @@ export default function BlogPage() {
           '@type': 'BlogPosting',
           headline: post.h1,
           description: post.metaDescription,
-          image: `https://skyglassiptv-app.com${post.image}`,
+          image: post.image ? `https://skyglassiptv-app.com${post.image}` : 'https://skyglassiptv-app.com/opengraph-image',
           url: `https://skyglassiptv-app.com${post.href}`,
           datePublished: post.publishedIso,
         })),

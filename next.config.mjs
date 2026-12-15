@@ -54,6 +54,16 @@ const nextConfig = {
         destination: '/sky-glass-iptv-keeps-buffering/',
         permanent: true,
       },
+      {
+        source: '/blog/sky-glass-iptv-downloader-code-for-firestick',
+        destination: '/sky-glass-iptv-downloader-code-for-firestick/',
+        permanent: true,
+      },
+      {
+        source: '/blog/sky-glass-iptv-app-for-android',
+        destination: '/sky-glass-iptv-app-for-android/',
+        permanent: true,
+      },
     ];
   },
   async headers() {

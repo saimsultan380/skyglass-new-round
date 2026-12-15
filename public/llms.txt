@@ -13,6 +13,8 @@ Sky Glass IPTV is an independent IPTV service and setup guide platform and is no
 - [Blog & Streaming Guides](https://skyglassiptv-app.com/blog/): Tutorials and troubleshooting guides for iOS, Firestick, Android TV, and Smart TVs.
 - [How to Download or Install Sky Glass IPTV on iPhone](https://skyglassiptv-app.com/skyglass-iptv-on-iphone/): App Store iOS player selection, Xtream Codes & M3U setup, mobile data streaming tips, and iPhone troubleshooting.
 - [Sky Glass IPTV Keeps Buffering? Causes and 12 Easy Fixes](https://skyglassiptv-app.com/sky-glass-iptv-keeps-buffering/): Practical fixes for Firestick, Wi-Fi, app cache, Smart TVs, and network vs stream diagnostics.
+- [Sky Glass IPTV Downloader Code for Fire Stick (9557305)](https://skyglassiptv-app.com/sky-glass-iptv-downloader-code-for-firestick/): Complete Fire Stick & Fire TV Downloader setup steps, permissions, compatibility, and error fixes.
+- [Sky Glass IPTV App for Android: Download & Install](https://skyglassiptv-app.com/sky-glass-iptv-app-for-android/): Setup guide for Android phones, tablets, Android TV, Google Play, and verified APK installation.
 - [Contact & Support](https://skyglassiptv-app.com/contact/): 24/7 UK customer and technical support via WhatsApp (`+44 7848 476242`), pre-support troubleshooting checks, and enquiry form.
 
 ## Key Facts

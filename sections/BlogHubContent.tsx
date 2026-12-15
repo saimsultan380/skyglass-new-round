@@ -14,7 +14,7 @@ type FilterTab = 'all' | BlogCategoryKey;
 
 const filterTabs: { id: FilterTab; label: string }[] = [
   { id: 'all', label: 'All Guides' },
-  { id: 'device-setup', label: 'Device & iOS Setup' },
+  { id: 'device-setup', label: 'Device & App Setup' },
   { id: 'troubleshooting', label: 'Playback & Buffering Fixes' },
 ];
 

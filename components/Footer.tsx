@@ -15,11 +15,11 @@ const planLinks = [
 
 const deviceLinks = [
   { label: 'Installation Guide', href: '/installation-guide/' },
+  { label: 'Firestick Code (9557305)', href: '/sky-glass-iptv-downloader-code-for-firestick/' },
+  { label: 'Sky Glass App for Android', href: '/sky-glass-iptv-app-for-android/' },
   { label: 'Install IPTV on iPhone', href: '/skyglass-iptv-on-iphone/' },
   { label: 'Fix IPTV Buffering Guide', href: '/sky-glass-iptv-keeps-buffering/' },
   { label: 'Supported Devices', href: '/#devices' },
-  { label: 'Best IPTV Players', href: '/#players' },
-  { label: 'Frequently Asked Questions', href: '/#faq' },
   { label: 'Contact Support', href: '/contact/' },
 ];
 
