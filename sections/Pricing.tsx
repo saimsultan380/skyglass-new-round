@@ -5,15 +5,15 @@ import Button from '@/components/Button';
 import SectionHeader from '@/components/SectionHeader';
 import PlanCard from '@/components/PlanCard';
 import TierToggle, { usePricingTier } from '@/components/TierToggle';
-import { plansByTier } from '@/lib/pricingData';
+import { getPlans } from '@/lib/pricingData';
 import { useSectionReveal } from '@/lib/motion';
 
 export default function Pricing() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { tier } = usePricingTier();
+  const { tier, accounts } = usePricingTier();
   useSectionReveal(sectionRef);
 
-  const [oneMonth, threeMonths, sixMonths, twelveMonths] = plansByTier[tier];
+  const [oneMonth, threeMonths, sixMonths, twelveMonths] = getPlans(tier, accounts);
 
   return (
     <section ref={sectionRef} id="pricing" className="py-16 sm:py-24 lg:py-28">
@@ -31,7 +31,7 @@ export default function Pricing() {
               Find the best deals on IPTV Sky Glass - #1 HD Premium IPTV UK Streaming Services at the best discounted rates.
             </p>
             <p className="text-sm sm:text-[15px] text-text-secondary leading-relaxed">
-              Starting from £8.50 per month (15% off) &amp; get the best value at £3.54/month when you choose a yearly 12-month IPTV plan.
+              Starting from £12 per month &amp; get the best value at £3.75/month when you choose a yearly 12-month IPTV plan.
             </p>
           </div>
         </div>
@@ -45,7 +45,7 @@ export default function Pricing() {
           <span className="inline-flex items-center gap-2 rounded-full bg-bg-raised border border-border px-4 py-2 text-xs text-text-secondary">
             <span className="h-2 w-2 rounded-full sky-gradient-bg" aria-hidden="true" />
             <span>
-              15% Off Applied • Showing <strong className="font-medium text-text-primary capitalize">{tier}</strong>{' '}
+              Showing <strong className="font-medium text-text-primary capitalize">{tier}</strong>{' '}
               packages — tap any plan to order on WhatsApp
             </span>
           </span>

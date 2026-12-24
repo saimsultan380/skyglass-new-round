@@ -4,108 +4,28 @@ import { useRef } from 'react';
 import Button from '@/components/Button';
 import SectionHeader from '@/components/SectionHeader';
 import RealisticIcon, { type IconTone, type RealisticIconName } from '@/components/RealisticIcon';
-import TierToggle, { usePricingTier, type PlanTier } from '@/components/TierToggle';
+import TierToggle, { usePricingTier } from '@/components/TierToggle';
 import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
 import { useSectionReveal } from '@/lib/motion';
 
-interface ComparisonRow {
-  subscription: string;
-  originalPrice: string;
-  price: string;
-  monthly: string;
-  suitable: string;
-  icon: RealisticIconName;
-  tone: IconTone;
-  highlight?: boolean;
-}
-
-const comparisonByTier: Record<PlanTier, ComparisonRow[]> = {
-  standard: [
-    {
-      subscription: '1 Month',
-      originalPrice: '£10',
-      price: '£8.50',
-      monthly: '£8.50/month',
-      suitable: 'New users looking for a flexible starting option.',
-      icon: 'play-live',
-      tone: 'amber-rose',
-    },
-    {
-      subscription: '3 Months',
-      originalPrice: '£20',
-      price: '£17',
-      monthly: '£5.67/month',
-      suitable: 'Regular viewers looking for better monthly value.',
-      icon: 'plans',
-      tone: 'rose-orchid',
-    },
-    {
-      subscription: '6 Months',
-      originalPrice: '£30',
-      price: '£25.50',
-      monthly: '£4.25/month',
-      suitable: 'Users who prefer extended access.',
-      icon: 'tv-4k',
-      tone: 'orchid-cobalt',
-    },
-    {
-      subscription: '12 Months',
-      originalPrice: '£50',
-      price: '£42.50',
-      monthly: '£3.54/month',
-      suitable: 'Long-term users looking for the lowest monthly cost.',
-      icon: 'crown',
-      tone: 'sky-spectrum',
-      highlight: true,
-    },
-  ],
-  premium: [
-    {
-      subscription: '1 Month',
-      originalPrice: '£15',
-      price: '£12.75',
-      monthly: '£12.75/month',
-      suitable: 'New users looking for a flexible starting option.',
-      icon: 'play-live',
-      tone: 'amber-rose',
-    },
-    {
-      subscription: '3 Months',
-      originalPrice: '£30',
-      price: '£25.50',
-      monthly: '£8.50/month',
-      suitable: 'Regular viewers looking for better monthly value.',
-      icon: 'plans',
-      tone: 'rose-orchid',
-    },
-    {
-      subscription: '6 Months',
-      originalPrice: '£50',
-      price: '£42.50',
-      monthly: '£7.08/month',
-      suitable: 'Users who prefer extended access.',
-      icon: 'tv-4k',
-      tone: 'orchid-cobalt',
-    },
-    {
-      subscription: '12 Months',
-      originalPrice: '£80',
-      price: '£68',
-      monthly: '£5.67/month',
-      suitable: 'Long-term users looking for the lowest monthly cost.',
-      icon: 'crown',
-      tone: 'sky-spectrum',
-      highlight: true,
-    },
-  ],
-};
+import { getPlans } from '@/lib/pricingData';
 
 export default function PriceComparison() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { tier } = usePricingTier();
+  const { tier, accounts } = usePricingTier();
   useSectionReveal(sectionRef);
 
-  const comparisonRows = comparisonByTier[tier];
+  const comparisonRows = getPlans(tier, accounts).map((plan, index) => ({
+    ...plan,
+    subscription: plan.term,
+    highlight: index === 3,
+    suitable: [
+      'New users looking for a flexible starting option.',
+      'Regular viewers looking for better monthly value.',
+      'Users who prefer extended access.',
+      'Long-term users looking for the lowest monthly cost.',
+    ][index],
+  }));
 
   return (
     <section ref={sectionRef} id="compare" className="py-16 sm:py-24 bg-bg-raised">
@@ -170,9 +90,6 @@ export default function PriceComparison() {
                   </td>
                   <td className="py-4 px-6">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm text-text-secondary line-through">
-                        {row.originalPrice}
-                      </span>
                       <span className="font-display text-xl font-medium text-text-primary">
                         {row.price}
                       </span>
@@ -217,9 +134,6 @@ export default function PriceComparison() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-sm text-text-secondary line-through">
-                    {row.originalPrice}
-                  </span>
                   <span className="font-display text-2xl font-medium text-text-primary">
                     {row.price}
                   </span>
@@ -246,7 +160,7 @@ export default function PriceComparison() {
         </div>
 
         <div data-reveal className="flex items-center">
-          <Button variant="primary" href={getWhatsAppUrl(WA_MESSAGES.subscriptionCompare(tier))} external>
+          <Button variant="primary" href={getWhatsAppUrl(`${WA_MESSAGES.subscriptionCompare(tier)} I need ${accounts} simultaneous ${accounts === 1 ? 'stream' : 'streams'}.`)} external>
             WhatsApp Us for Subscription
           </Button>
         </div>

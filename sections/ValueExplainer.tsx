@@ -38,7 +38,7 @@ const durationNotes: {
   {
     num: '04',
     term: '12 Months:',
-    body: 'The best value option, offering the lowest equivalent monthly cost of just £3.54 (15% off) compared with the shorter plans.',
+    body: 'The best value option, offering the lowest equivalent monthly cost of just £3.75 compared with the shorter plans.',
     icon: 'crown',
     tone: 'sky-spectrum',
     accent: true,

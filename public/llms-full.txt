@@ -19,23 +19,16 @@ Key platform highlights:
 
 ---
 
-## 2. Subscription Plans & Pricing (15% Discount Applied)
+## 2. Subscription Plans & Pricing
 
-### Standard Tier
-| Duration | Original Price | Current Price (15% Off) | Monthly Equivalent |
-| --- | --- | --- | --- |
-| 1 Month | £10 | **£8.50** | £8.50/month |
-| 3 Months | £20 | **£17** | £5.67/month |
-| 6 Months | £30 | **£25.50** | £4.25/month |
-| 12 Months | £50 | **£42.50** | £3.54/month |
-
-### Premium Tier
-| Duration | Original Price | Current Price (15% Off) | Monthly Equivalent |
-| --- | --- | --- | --- |
-| 1 Month | £15 | **£12.75** | £12.75/month |
-| 3 Months | £30 | **£25.50** | £8.50/month |
-| 6 Months | £50 | **£42.50** | £7.08/month |
-| 12 Months | £80 | **£68** | £5.67/month |
+| Accounts | Tier | 1 month | 3 months | 6 months | 12 months |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Standard | £12 | £20 | £30 | £45 |
+| 1 | Premium | £15 | £25 | £40 | £60 |
+| 2 | Standard | £18 | £33 | £42 | £72 |
+| 2 | Premium | £23 | £38 | £67 | £97 |
+| 3 | Standard | £23 | £43 | £67 | £107 |
+| 3 | Premium | £33 | £58 | £87 | £137 |
 
 Compare full details: `https://skyglassiptv-app.com/sky-glass-iptv-subscription/`
 

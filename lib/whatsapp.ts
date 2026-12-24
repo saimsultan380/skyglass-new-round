@@ -84,20 +84,4 @@ export const WA_MESSAGES = {
     'Hi Sky Glass IPTV, I need help using Downloader code 9557305 on my Fire Stick.',
   androidBlogSupport:
     'Hi Sky Glass IPTV, I need help installing and setting up the Sky Glass app on Android.',
-  plans: {
-    standard: {
-      '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Standard Plan (£8.50 with 15% off).',
-      '3m': 'Hi Sky Glass IPTV, I want to order the 3 Months Standard Plan (£17 with 15% off).',
-      '6m': 'Hi Sky Glass IPTV, I want to order the 6 Months Standard Plan (£25.50 with 15% off).',
-      '12m':
-        'Hi Sky Glass IPTV, I want to order the 12 Months Standard Plan (£42.50 with 15% off).',
-    },
-    premium: {
-      '1m': 'Hi Sky Glass IPTV, I want to order the 1 Month Premium Plan (£12.75 with 15% off).',
-      '3m': 'Hi Sky Glass IPTV, I want to order the 3 Months Premium Plan (£25.50 with 15% off).',
-      '6m': 'Hi Sky Glass IPTV, I want to order the 6 Months Premium Plan (£42.50 with 15% off).',
-      '12m':
-        'Hi Sky Glass IPTV, I want to order the 12 Months Premium Plan (£68 with 15% off).',
-    },
-  },
 } as const;

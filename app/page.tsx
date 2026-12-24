@@ -116,12 +116,12 @@ export default function Home() {
         <ValueProposition />
         <PricingTierProvider>
           <Pricing />
+          <ValueExplainer />
+          <WhatIs />
+          <Features />
+          <DeviceCompatibility />
           <PriceComparison />
         </PricingTierProvider>
-        <ValueExplainer />
-        <WhatIs />
-        <Features />
-        <DeviceCompatibility />
         <IPTVPlayers />
         <AndroidGuide />
         <HowItWorks />

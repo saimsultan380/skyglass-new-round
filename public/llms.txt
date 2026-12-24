@@ -6,8 +6,8 @@ Sky Glass IPTV is an independent IPTV service and setup guide platform and is no
 
 ## Core Pages
 
-- [Home — Sky Glass IPTV UK](https://skyglassiptv-app.com/): Overview of 4K IPTV UK streaming, Standard & Premium subscription plans (15% discount applied), supported devices, player apps, testimonials, and FAQs.
-- [Subscription Plans & Pricing](https://skyglassiptv-app.com/sky-glass-iptv-subscription/): Full comparison of Standard (`£8.50`–`£42.50`) and Premium (`£12.75`–`£68`) plans with 15% discount, monthly equivalents, 24-hour free trial checklist, and ordering steps.
+- [Home — Sky Glass IPTV UK](https://skyglassiptv-app.com/): Overview of 4K IPTV UK streaming, Standard & Premium subscription plans (1–3 accounts), supported devices, player apps, testimonials, and FAQs.
+- [Subscription Plans & Pricing](https://skyglassiptv-app.com/sky-glass-iptv-subscription/): Full comparison of Standard and Premium plans for 1–3 accounts, monthly equivalents, 24-hour free trial checklist, and ordering steps.
 - [Installation & Setup Guide](https://skyglassiptv-app.com/installation-guide/): Step-by-step setup guides for Amazon Firestick / Fire TV (Downloader code `9557305`), Samsung & LG Smart TVs, Android TV, iOS, Windows, and MAG / Enigma2 boxes.
 - [Reseller Panel Programme](https://skyglassiptv-app.com/reseller/): Private UK IPTV reseller panel details, 120-credit starting balance (`1 credit = 1 month`, unused credits do not expire), and application process.
 - [Blog & Streaming Guides](https://skyglassiptv-app.com/blog/): Tutorials and troubleshooting guides for iOS, Firestick, Android TV, and Smart TVs.
@@ -20,8 +20,14 @@ Sky Glass IPTV is an independent IPTV service and setup guide platform and is no
 ## Key Facts
 
 - **Catalogue**: 22,000+ live TV channels, 100,000+ movies & series, HD/FHD/4K streaming, EPG, and Catch-Up TV.
-- **Standard Plans (15% Off)**: 1 Month `£8.50` (was `£10`), 3 Months `£17` (was `£20`), 6 Months `£25.50` (was `£30`), 12 Months `£42.50` (`£3.54/mo`, was `£50`).
-- **Premium Plans (15% Off)**: 1 Month `£12.75` (was `£15`), 3 Months `£25.50` (was `£30`), 6 Months `£42.50` (was `£50`), 12 Months `£68` (`£5.67/mo`, was `£80`).
+| Accounts | Tier | 1 month | 3 months | 6 months | 12 months |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Standard | £12 | £20 | £30 | £45 |
+| 1 | Premium | £15 | £25 | £40 | £60 |
+| 2 | Standard | £18 | £33 | £42 | £72 |
+| 2 | Premium | £23 | £38 | £67 | £97 |
+| 3 | Standard | £23 | £43 | £67 | £107 |
+| 3 | Premium | £33 | £58 | £87 | £137 |
 - **Compatible Devices**: Smart TV (Samsung, LG), Amazon Firestick / Fire TV, Android TV & Mobile, iPhone / iPad (iOS), Windows PC, MAG Box, Enigma2.
 - **Firestick Downloader Code**: `9557305` (app download code only — not a subscription login).
 - **Direct Support (WhatsApp)**: `+44 7848 476242` (`https://wa.me/447848476242`).

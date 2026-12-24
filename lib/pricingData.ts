@@ -1,6 +1,6 @@
 import { type PlanData } from '@/components/PlanCard';
 import { type PlanTier } from '@/components/TierToggle';
-import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
+import { getWhatsAppUrl } from '@/lib/whatsapp';
 
 export const catalogueItems = [
   '22,000+ Live TV Channels',
@@ -11,123 +11,41 @@ export const catalogueItems = [
   '24/7 Customer Support',
 ];
 
-export const plansByTier: Record<PlanTier, PlanData[]> = {
-  standard: [
-    {
-      duration: '1 MONTH',
-      periodLine: 'Duration: One month',
-      tier: 'STANDARD',
-      originalPrice: '£10',
-      price: '£8.50',
-      discountBadge: '15% OFF',
-      icon: 'play-live',
-      tone: 'amber-rose',
+export type AccountCount = 1 | 2 | 3;
+
+export const prices = {
+  1: { standard: [12, 20, 30, 45], premium: [15, 25, 40, 60] },
+  2: { standard: [18, 33, 42, 72], premium: [23, 38, 67, 97] },
+  3: { standard: [23, 43, 67, 107], premium: [33, 58, 87, 137] },
+} as const;
+
+const terms = [
+  { months: 1, icon: 'play-live', tone: 'amber-rose' },
+  { months: 3, icon: 'plans', tone: 'rose-orchid' },
+  { months: 6, icon: 'tv-4k', tone: 'orchid-cobalt' },
+  { months: 12, icon: 'crown', tone: 'sky-spectrum' },
+] as const;
+
+export function getPlans(tier: PlanTier, accounts: AccountCount) {
+  const accountLabel = accounts === 1 ? '1 account' : `${accounts} accounts`;
+  const tierLabel = tier === 'standard' ? 'Standard' : 'Premium';
+  return terms.map(({ months, icon, tone }, index) => {
+    const total = prices[accounts][tier][index];
+    const price = `£${total}`;
+    const term = months === 1 ? '1 Month' : `${months} Months`;
+    const plan: PlanData = {
+      duration: term.toUpperCase(),
+      periodLine: `${accountLabel} · ${accounts} simultaneous ${accounts === 1 ? 'stream' : 'streams'}`,
+      tier: tierLabel.toUpperCase(),
+      price,
+      icon,
+      tone,
+      badge: months === 12 ? 'BEST VALUE' : undefined,
       catalogueHeading: 'CATALOGUE CATEGORIES',
       features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['1m']),
-      ctaLabel: 'Order Standard 1 Month — £8.50',
-    },
-    {
-      duration: '3 MONTHS',
-      periodLine: 'Duration: Three months',
-      tier: 'STANDARD',
-      originalPrice: '£20',
-      price: '£17',
-      discountBadge: '15% OFF',
-      icon: 'plans',
-      tone: 'rose-orchid',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['3m']),
-      ctaLabel: 'Order Standard 3 Months — £17',
-    },
-    {
-      duration: '6 MONTHS',
-      periodLine: 'Duration: Six months',
-      tier: 'STANDARD',
-      originalPrice: '£30',
-      price: '£25.50',
-      discountBadge: '15% OFF',
-      icon: 'tv-4k',
-      tone: 'orchid-cobalt',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['6m']),
-      ctaLabel: 'Order Standard 6 Months — £25.50',
-    },
-    {
-      duration: '12 MONTHS',
-      periodLine: 'Duration: Twelve months',
-      tier: 'STANDARD',
-      originalPrice: '£50',
-      price: '£42.50',
-      discountBadge: '15% OFF',
-      badge: 'BEST VALUE',
-      icon: 'crown',
-      tone: 'sky-spectrum',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.standard['12m']),
-      ctaLabel: 'Order Standard 12 Months — £42.50',
-    },
-  ],
-  premium: [
-    {
-      duration: '1 MONTH',
-      periodLine: 'Duration: One month',
-      tier: 'PREMIUM',
-      originalPrice: '£15',
-      price: '£12.75',
-      discountBadge: '15% OFF',
-      icon: 'play-live',
-      tone: 'amber-rose',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['1m']),
-      ctaLabel: 'Order Premium 1 Month — £12.75',
-    },
-    {
-      duration: '3 MONTHS',
-      periodLine: 'Duration: Three months',
-      tier: 'PREMIUM',
-      originalPrice: '£30',
-      price: '£25.50',
-      discountBadge: '15% OFF',
-      icon: 'plans',
-      tone: 'rose-orchid',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['3m']),
-      ctaLabel: 'Order Premium 3 Months — £25.50',
-    },
-    {
-      duration: '6 MONTHS',
-      periodLine: 'Duration: Six months',
-      tier: 'PREMIUM',
-      originalPrice: '£50',
-      price: '£42.50',
-      discountBadge: '15% OFF',
-      icon: 'tv-4k',
-      tone: 'orchid-cobalt',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['6m']),
-      ctaLabel: 'Order Premium 6 Months — £42.50',
-    },
-    {
-      duration: '12 MONTHS',
-      periodLine: 'Duration: Twelve months',
-      tier: 'PREMIUM',
-      originalPrice: '£80',
-      price: '£68',
-      discountBadge: '15% OFF',
-      badge: 'BEST VALUE',
-      icon: 'crown',
-      tone: 'sky-spectrum',
-      catalogueHeading: 'CATALOGUE CATEGORIES',
-      features: catalogueItems,
-      whatsappUrl: getWhatsAppUrl(WA_MESSAGES.plans.premium['12m']),
-      ctaLabel: 'Order Premium 12 Months — £68',
-    },
-  ],
-};
+      whatsappUrl: getWhatsAppUrl(`Hi Sky Glass IPTV, I want to order the ${term} ${tierLabel} Plan for ${accountLabel} (${price} total).`),
+      ctaLabel: `Order ${tierLabel} ${term} — ${price}`,
+    };
+    return { ...plan, term, monthly: `£${(total / months).toFixed(2)}/month` };
+  });
+}

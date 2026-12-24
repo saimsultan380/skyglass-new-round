@@ -210,7 +210,7 @@ export default function BlogArticleLayout({
                   </div>
                 </div>
                 <p className="text-xs sm:text-[13.5px] text-text-secondary leading-relaxed">
-                  Compare UK IPTV plans from £8.50/month (15% off) or message our 24/7 team on WhatsApp for device guidance.
+                  Compare UK IPTV plans from £12/month or message our 24/7 team on WhatsApp for device guidance.
                 </p>
                 <div className="space-y-2.5">
                   <Button
@@ -226,7 +226,7 @@ export default function BlogArticleLayout({
                     href="/sky-glass-iptv-subscription/"
                     className="w-full min-h-[42px] text-xs px-4 py-2.5"
                   >
-                    Compare Plans (15% Off)
+                    Compare Plans
                   </Button>
                 </div>
               </div>

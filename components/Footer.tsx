@@ -165,7 +165,7 @@ export default function Footer() {
                       Ready to Get Started?
                     </div>
                     <div className="text-xs text-text-secondary">
-                      Plans from £8.50/month • £42.50/year (15% off)
+                      Plans from £12/month • £45/year
                     </div>
                   </div>
                 </div>

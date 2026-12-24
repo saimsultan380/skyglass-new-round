@@ -14,7 +14,7 @@ import TierToggle, {
 import DeviceRow from '@/components/DeviceRow';
 import Accordion, { AccordionItem } from '@/components/Accordion';
 import Testimonials from '@/sections/Testimonials';
-import { plansByTier } from '@/lib/pricingData';
+import { getPlans } from '@/lib/pricingData';
 import { getWhatsAppUrl, WA_MESSAGES } from '@/lib/whatsapp';
 import {
   annualBenefits,
@@ -33,10 +33,10 @@ import { useSectionReveal } from '@/lib/motion';
 
 function InteractivePricingPlansBlock() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { tier } = usePricingTier();
+  const { tier, accounts } = usePricingTier();
   useSectionReveal(sectionRef);
 
-  const [oneMonth, threeMonths, sixMonths, twelveMonths] = plansByTier[tier];
+  const [oneMonth, threeMonths, sixMonths, twelveMonths] = getPlans(tier, accounts);
 
   return (
     <section
@@ -69,7 +69,7 @@ function InteractivePricingPlansBlock() {
           <span className="inline-flex items-center gap-2 rounded-full bg-bg-base border border-border px-4 py-2 text-xs text-text-secondary">
             <span className="h-2 w-2 rounded-full sky-gradient-bg" aria-hidden="true" />
             <span>
-              15% Off Applied • Showing <strong className="font-medium text-text-primary capitalize">{tier}</strong>{' '}
+              Showing <strong className="font-medium text-text-primary capitalize">{tier}</strong>{' '}
               packages — tap any plan to order on WhatsApp
             </span>
           </span>
@@ -347,7 +347,7 @@ export default function SubscriptionPageContent() {
               </div>
               <div data-reveal className="lg:col-span-5">
                 <p className="text-[15px] sm:text-base text-text-secondary leading-relaxed">
-                  Use this quick comparison to understand the full payment and estimated monthly cost of each Standard subscription.
+                  Use this quick comparison to understand the full payment and estimated monthly cost of each one-account Standard subscription.
                 </p>
               </div>
             </div>
@@ -407,7 +407,7 @@ export default function SubscriptionPageContent() {
       </section>
 
       {/* =====================================================================
-          03. BUY 12-MONTH SUBSCRIPTION AT £3.54/MONTH (15% OFF)
+          03. BUY 12-MONTH SUBSCRIPTION AT £3.75/MONTH
           ===================================================================== */}
       <section ref={annualRef} data-ga-section="pricing" className="py-16 sm:py-24 bg-bg-raised">
         <div className="site-container">
@@ -420,10 +420,10 @@ export default function SubscriptionPageContent() {
                 <SectionHeader
                   index="03"
                   eyebrow="BEST VALUE ANNUAL PLAN"
-                  title="Buy a 12-Month Sky Glass IPTV Subscription at just £3.54/ Month"
+                  title="12 months of Standard for £45 upfront"
                 />
                 <p className="text-[15px] sm:text-base text-text-primary leading-relaxed">
-                  Choose the 12-month Sky Glass IPTV subscription for £42.50 (15% off £50) and enjoy a full year of entertainment access with one upfront payment.
+                  The one-screen Standard plan costs £45 for the full year, equivalent to £3.75 per month.
                 </p>
                 <div className="rounded-2xl sky-gradient-soft border border-border px-4 py-3 text-sm text-text-secondary">
                   <strong className="font-display font-medium text-text-primary mr-1.5">
@@ -437,7 +437,7 @@ export default function SubscriptionPageContent() {
                 <div className="pt-2">
                   <Button
                     variant="primary"
-                    href={getWhatsAppUrl(WA_MESSAGES.plans.standard['12m'])}
+                    href={getPlans('standard', 1)[3].whatsappUrl}
                     external
                   >
                     Choose the 12-Month Plan

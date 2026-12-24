@@ -242,7 +242,7 @@ export default function BlogHubContent() {
                 Ready to Set Up Your Device or Test a 24-Hour Free Trial?
               </h2>
               <p className="text-sm sm:text-[15.5px] text-text-secondary leading-relaxed measure-copy">
-                Explore our full multi-device installation hub, compare UK IPTV subscription packages with 15% off, or chat directly with our support team on WhatsApp.
+                Explore our full multi-device installation hub, compare UK IPTV subscription packages, or chat directly with our support team on WhatsApp.
               </p>
             </div>
 

@@ -6,9 +6,9 @@ import SubscriptionPageContent from '@/sections/SubscriptionPageContent';
 import { subscriptionFaqs } from '@/lib/subscriptionData';
 
 const CANONICAL_URL = 'https://skyglassiptv-app.com/sky-glass-iptv-subscription/';
-const PAGE_TITLE = 'Sky Glass IPTV Subscription: Buy UK IPTV 75% Off';
+const PAGE_TITLE = 'Sky Glass IPTV Subscription: Buy UK IPTV';
 const PAGE_DESCRIPTION =
-  'Buy a Sky Glass IPTV subscription in the UK. Get £3.54/month (15% off) on a 12-month IPTV plan. Compare plans, device options & prices. Avail Sky Glass IPTV free trial';
+  'Compare Sky Glass IPTV subscription prices for 1–3 screens in the UK. One-screen Standard costs £12 for one month or £45 upfront for 12 months.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

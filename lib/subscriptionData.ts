@@ -1,3 +1,4 @@
+import { getPlans } from './pricingData';
 import type { IconTone, RealisticIconName } from '@/components/RealisticIcon';
 
 export interface WhichPlanRow {
@@ -94,22 +95,17 @@ export const whichPlanRows: WhichPlanRow[] = [
   },
 ];
 
-export const standardCostRows: MonthlyCostRow[] = [
-  { subscription: '1 Month', price: '£8.50 (was £10)', monthly: '£8.50/month' },
-  { subscription: '3 Months', price: '£17 (was £20)', monthly: '£5.67/month' },
-  { subscription: '6 Months', price: '£25.50 (was £30)', monthly: '£4.25/month' },
-  {
-    subscription: '12 Months',
-    price: '£42.50 (was £50)',
-    monthly: '£3.54/month',
-    highlight: true,
-  },
-];
+export const standardCostRows: MonthlyCostRow[] = getPlans('standard', 1).map((plan) => ({
+  subscription: plan.term,
+  price: plan.price,
+  monthly: plan.monthly,
+  highlight: Boolean(plan.badge),
+}));
 
 export const annualBenefits: AnnualBenefitItem[] = [
   {
     lead: 'Affordable Monthly Equivalent:',
-    text: 'Pay approximately £3.54 per month across the full year (with 15% off).',
+    text: 'Pay approximately £3.75 per month across the full year.',
     icon: 'payment',
     tone: 'amber-rose',
   },

@@ -55,7 +55,7 @@ export default function RefundPolicyPage() {
           title: 'Test First With Our 24-Hour Trial',
           content: (
             <p>
-              Because IPTV performance varies across internet providers, Wi-Fi environments, television operating systems, and third-party IPTV players, we strongly encourage new users to request a 24-hour trial or start with the 1-Month (£10) plan before committing to 3, 6, or 12-month packages.
+              Because IPTV performance varies across internet providers, Wi-Fi environments, television operating systems, and third-party IPTV players, we strongly encourage new users to request a 24-hour trial or start with the 1-Month (£12) plan before committing to 3, 6, or 12-month packages.
             </p>
           ),
         },
